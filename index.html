@@ -100,49 +100,63 @@
     .accent-text { color: var(--accent) !important; }
     .accent-bar { background: linear-gradient(90deg, var(--magenta), var(--accent)) !important; }
 
-    /* Tactile Surface Textures across Background, Cards & Buttons */
-    body.tex-halftone .v-card, body.tex-halftone button:not(.no-25d) {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) !important;
-      background-size: 8px 8px !important;
+    /* 7 Surface Color Modes (Dark, Light, Warm, Blue Dark, OLED Dark, Grey Dark, Black Dark) */
+    body.mode-light {
+      color-scheme: light;
+      --bg-canvas: #f8fafc; --bg-card: rgba(255, 255, 255, 0.96); --border-violet: #cbd5e1;
+      background: #f8fafc !important; color: #0f172a !important;
     }
-    body.tex-halftone {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-                        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(168, 85, 247, 0.38), transparent),
-                        linear-gradient(180deg, #170838 0%, #0b031c 100%) !important;
-      background-size: 14px 14px, 100% 100%, 100% 100% !important;
+    body.mode-warm {
+      color-scheme: light;
+      --bg-canvas: #f5efe0; --bg-card: rgba(255, 252, 244, 0.96); --border-violet: #d6cbb5;
+      background: #f5efe0 !important; color: #292524 !important;
     }
-    body.tex-carbon-grid .v-card, body.tex-carbon-grid button:not(.no-25d) {
-      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 2px, transparent 2px, transparent 6px) !important;
+    body.mode-light .text-white, body.mode-warm .text-white { color: #0f172a !important; }
+    body.mode-light .text-violet-200, body.mode-light .text-violet-300,
+    body.mode-warm .text-violet-200, body.mode-warm .text-violet-300 { color: #475569 !important; }
+    body.mode-light .bg-\[\#12062a\], body.mode-light .bg-\[\#090218\], body.mode-light .bg-\[\#1b0c3a\] { background-color: #f1f5f9 !important; color: #0f172a !important; }
+    body.mode-warm .bg-\[\#12062a\], body.mode-warm .bg-\[\#090218\], body.mode-warm .bg-\[\#1b0c3a\] { background-color: #ebe3cf !important; color: #292524 !important; }
+
+    body.mode-blue-dark {
+      --bg-canvas: #061124; --bg-card: rgba(12, 29, 61, 0.9); --border-violet: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, #0a1b38 0%, #050d1c 100%) !important;
     }
-    body.tex-paper-weave .v-card, body.tex-paper-weave button:not(.no-25d) {
-      background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 5px),
-                        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 5px) !important;
+    body.mode-oled-dark {
+      --bg-canvas: #000000; --bg-card: rgba(10, 10, 12, 0.96); --border-violet: rgba(255, 255, 255, 0.16);
+      background: #000000 !important;
     }
-    body.tex-matte-grain .v-card, body.tex-matte-grain button:not(.no-25d) {
-      background-image: radial-gradient(rgba(255,255,255,0.05) 0.7px, transparent 0.7px), radial-gradient(rgba(0,0,0,0.18) 0.7px, transparent 0.7px) !important;
-      background-size: 6px 6px !important;
-      background-position: 0 0, 3px 3px !important;
+    body.mode-grey-dark {
+      --bg-canvas: #18181b; --bg-card: rgba(39, 39, 42, 0.92); --border-violet: rgba(161, 161, 170, 0.3);
+      background: #18181b !important;
+    }
+    body.mode-black-dark {
+      --bg-canvas: #050507; --bg-card: rgba(17, 17, 22, 0.94); --border-violet: rgba(139, 92, 246, 0.28);
+      background: #050507 !important;
     }
 
-    /* Contrast-Safe 3D Thiings Icon Rules (Zero Color Clashing) */
-    .thiings-3d {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
-      transition: transform 0.18s ease;
+    /* Tactile Surface Textures (layered cleanly via ::before so button/accent colors stay 100% vibrant!) */
+    .v-card, button:not(.no-25d) { position: relative; }
+    body.tex-halftone .v-card::before, body.tex-halftone button:not(.no-25d)::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 7px 7px;
     }
-    button:hover .thiings-3d { transform: scale(1.1) rotate(-4deg); }
-    .btn-lime .thiings-3d,
-    .tab-active .thiings-3d,
-    .bg-lime-400 .thiings-3d,
-    .subj-btn.bg-lime-400 .thiings-3d {
-      background: rgba(9, 3, 20, 0.88);
-      border-radius: 7px;
-      padding: 2px;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    body.tex-matte-grain .v-card::before, body.tex-matte-grain button:not(.no-25d)::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 0.8px, transparent 0.8px), radial-gradient(rgba(0, 0, 0, 0.18) 0.8px, transparent 0.8px);
+      background-size: 6px 6px; background-position: 0 0, 3px 3px;
     }
+    body.tex-carbon-grid .v-card::before, body.tex-carbon-grid button:not(.no-25d)::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0px, rgba(255, 255, 255, 0.06) 2px, transparent 2px, transparent 6px);
+    }
+    body.tex-paper-weave .v-card::before, body.tex-paper-weave button:not(.no-25d)::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 5px),
+                        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 5px);
+    }
+    body.tex-halftone { background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(180deg, #170838 0%, #0b031c 100%) !important; background-size: 14px 14px, 100% 100% !important; }
+    body.tex-carbon-grid { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 8px), linear-gradient(180deg, #170838 0%, #0b031c 100%) !important; }
 
     /* Thiings.co 3D Clay / Glossy Object Icon Wrapper */
     .thiings-icon {
@@ -636,6 +650,32 @@
                 <input id="piped-instance-input" type="text" placeholder="Custom Piped API URL (e.g. https://pipedapi.kavin.rocks)" class="flex-1 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
                 <button id="refresh-piped-instances-btn" class="px-3 py-1.5 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-100 text-xs font-bold">Refresh Instances</button>
               </div>
+              
+              <div class="space-y-2 pt-1">
+                <span class="block text-[11px] font-bold text-lime-300">Default Video Playback Method (Side-by-Side Pros &amp; Cons)</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
+                  <label class="p-2.5 rounded-xl bg-[#090218] border border-violet-500/35 cursor-pointer space-y-1">
+                    <div class="flex items-center gap-1.5 font-bold text-white"><input type="radio" name="pref-playback" value="auto" class="playback-radio accent-lime-400" checked /><span>Auto Cascade (Recommended)</span></div>
+                    <div class="text-emerald-300">+ Tries OpenTubeX/Yattee → LibreTube/PipePipe → IFrame.</div>
+                    <div class="text-amber-300">- Takes 2–4s if probing busy proxies.</div>
+                  </label>
+                  <label class="p-2.5 rounded-xl bg-[#090218] border border-violet-500/35 cursor-pointer space-y-1">
+                    <div class="flex items-center gap-1.5 font-bold text-white"><input type="radio" name="pref-playback" value="opentubex" class="playback-radio accent-lime-400" /><span>OpenTubeX / Yattee (Invidious)</span></div>
+                    <div class="text-emerald-300">+ Native HTML5 video, SponsorBlock skip, zero tracking.</div>
+                    <div class="text-amber-300">- Public Invidious nodes can rate-limit.</div>
+                  </label>
+                  <label class="p-2.5 rounded-xl bg-[#090218] border border-violet-500/35 cursor-pointer space-y-1">
+                    <div class="flex items-center gap-1.5 font-bold text-white"><input type="radio" name="pref-playback" value="libretube" class="playback-radio accent-lime-400" /><span>LibreTube / PipePipe / NewPipe</span></div>
+                    <div class="text-emerald-300">+ Adaptive HLS + Dual-Track + auto VTT transcripts.</div>
+                    <div class="text-amber-300">- Depends on public Piped instance uptime.</div>
+                  </label>
+                  <label class="p-2.5 rounded-xl bg-[#090218] border border-violet-500/35 cursor-pointer space-y-1">
+                    <div class="flex items-center gap-1.5 font-bold text-white"><input type="radio" name="pref-playback" value="iframe" class="playback-radio accent-lime-400" /><span>IFrame (Morphe / Flow Web)</span></div>
+                    <div class="text-emerald-300">+ Instant load on GitHub Pages / HTTPS hosts.</div>
+                    <div class="text-amber-300">- Shows Error 153 inside strict no-referrer previews.</div>
+                  </label>
+                </div>
+              </div>
               <div class="flex gap-2 items-center">
                 <input id="invidious-instance-input" type="text" placeholder="Custom OpenTubeX / Invidious URL (e.g. https://inv.nadeko.net)" class="flex-1 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
                 <label class="flex items-center gap-1.5 text-[11px] text-violet-200 cursor-pointer shrink-0">
@@ -726,6 +766,20 @@
         <h3 class="text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-lime-300"></i>Sensory &amp; Widget Controls</h3>
         <button id="close-customize-btn" class="text-violet-300 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
+            <!-- 7 Surface Color Modes -->
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-violet-200">Surface Mode (Light / Dark Variants)</span>
+        <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5" id="surface-mode-picker">
+          <button data-mode="dark" class="smode-opt py-1.5 px-2 rounded-xl border border-lime-400 bg-[#12062a] text-[10px] font-bold text-white">Dark (Violet)</button>
+          <button data-mode="light" class="smode-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[10px] font-bold text-violet-200">Light</button>
+          <button data-mode="warm" class="smode-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[10px] font-bold text-violet-200">Warm</button>
+          <button data-mode="blue-dark" class="smode-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[10px] font-bold text-violet-200">Blue Dark</button>
+          <button data-mode="oled-dark" class="smode-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[10px] font-bold text-violet-200">OLED Dark</button>
+          <button data-mode="grey-dark" class="smode-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[10px] font-bold text-violet-200">Grey Dark</button>
+          <button data-mode="black-dark" class="smode-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[10px] font-bold text-violet-200">Black Dark</button>
+        </div>
+      </div>
+
             <!-- Curated Accent Color Swatches -->
       <div class="space-y-2">
         <span class="text-xs font-bold text-violet-200">Curated Accent Color</span>
@@ -868,6 +922,15 @@
         <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><span>ADHD Dyslexia-Friendly Font (Lexend)</span><input id="ob-adhd-font" type="checkbox" checked class="accent-lime-400 w-4 h-4" /></label>
         <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><span>Calming Tactile UI Sounds</span><input id="ob-sound" type="checkbox" checked class="accent-lime-400 w-4 h-4" /></label>
         <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><span>Enable 12-Toy Fidget Arcade &amp; Sprint Timer</span><input id="ob-widgets" type="checkbox" checked class="accent-lime-400 w-4 h-4" /></label>
+        <div class="space-y-1.5 pt-1">
+          <span class="block text-[11px] font-bold text-lime-300">Preferred Default Playback Method</span>
+          <select id="ob-playback-select" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white font-semibold">
+            <option value="auto">Auto Cascade: OpenTubeX/Yattee -> LibreTube/PipePipe -> IFrame (Best Reliability)</option>
+            <option value="opentubex">OpenTubeX / Yattee (Invidious HTML5 + SponsorBlock, may rate-limit)</option>
+            <option value="libretube">LibreTube / PipePipe / NewPipe (Piped HLS + Dual-Track + VTT Subtitles)</option>
+            <option value="iframe">IFrame Embed (Instant on GitHub Pages, Error 153 in strict sandboxes)</option>
+          </select>
+        </div>
       </div>
 
       <div id="ob-step-3" class="ob-step hidden space-y-2.5">
@@ -2360,6 +2423,38 @@
     };
     document.addEventListener('DOMContentLoaded', () => {
       setTimeout(replaceAllIconsWithThiings, 20);
+    });
+
+
+    state.surfaceMode = state.surfaceMode || 'dark';
+    function applySurfaceMode() {
+      document.body.classList.remove('mode-dark','mode-light','mode-warm','mode-blue-dark','mode-oled-dark','mode-grey-dark','mode-black-dark');
+      document.body.classList.add(`mode-${state.surfaceMode || 'dark'}`);
+      document.querySelectorAll('.smode-opt').forEach(b => {
+        const on = b.dataset.mode === state.surfaceMode;
+        b.classList.toggle('border-lime-400', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('border-violet-500/30', !on);
+      });
+      document.querySelectorAll('.playback-radio').forEach(r => { r.checked = (r.value === state.playerMode); });
+    }
+    const prevAppAT = applyAccentAndTexture;
+    applyAccentAndTexture = function() { prevAppAT(); applySurfaceMode(); };
+    document.addEventListener('DOMContentLoaded', () => {
+      applySurfaceMode();
+      document.getElementById('surface-mode-picker').addEventListener('click', e => {
+        const b = e.target.closest('.smode-opt'); if (!b) return;
+        state.surfaceMode = b.dataset.mode; saveState(); applySurfaceMode(); playSound('pop'); showToast(`Mode: ${state.surfaceMode}`);
+      });
+      document.querySelectorAll('.playback-radio').forEach(r => r.addEventListener('change', e => {
+        state.playerMode = e.target.value; saveState(); initOrLoadPlayer(state.activeVideoId); showToast(`Default player: ${state.playerMode}`);
+      }));
+      document.getElementById('ob-next-btn').addEventListener('click', () => {
+        if (obStep === 4) {
+          const sel = document.getElementById('ob-playback-select');
+          if (sel) { state.playerMode = sel.value; saveState(); }
+        }
+      }, true);
     });
 
   </script>
