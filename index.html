@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCERT × NEET Neon Arcade Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #0d041f;
+      --bg-card: rgba(27, 12, 58, 0.88);
+      --bg-card-deep: rgba(16, 7, 36, 0.94);
+      --border-violet: rgba(139, 92, 246, 0.36);
+      --lime: #d9ff3f;
+      --magenta: #d946ef;
+    }
+    .hidden { display: none !important; }
+    #subject-cover-img { width: 100%; height: 7.5rem; object-fit: cover; display: block; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(168, 85, 247, 0.38), transparent),
+        radial-gradient(circle at 90% 80%, rgba(217, 70, 239, 0.14), transparent 45%),
+        linear-gradient(180deg, #170838 0%, #0b031c 100%);
+      color: #f3e8ff;
+      overflow-x: hidden;
+    }
+    body.adhd-font {
+      font-family: 'Lexend', sans-serif !important;
+      letter-spacing: 0.025em;
+      line-height: 1.65;
+    }
+    body.adhd-focus .focus-dimmable {
+      opacity: 0.28;
+      filter: grayscale(0.35);
+      transition: opacity 0.28s ease, filter 0.28s ease;
+    }
+    body.adhd-focus .focus-dimmable:hover { opacity: 1; filter: none; }
+
+    /* Elevated Violet Glass Cards with 2.5D Depth */
+    .v-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border-violet);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 0 #070214, 0 16px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .v-card-3d {
+      transform-style: preserve-3d;
+      perspective: 900px;
+    }
+    .v-card-3d:hover {
+      transform: translateY(-3px) rotateX(2deg) rotateY(-2deg);
+      border-color: rgba(217, 255, 63, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 0 #070214, 0 20px 36px rgba(139, 92, 246, 0.28);
+    }
+
+    /* Tactile 2.5D Buttons & Uiverse Shimmer */
+    button:not(.no-25d) {
+      box-shadow: 0 3px 0 #070214, 0 6px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    button:not(.no-25d):hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 5px 0 #070214, 0 10px 18px rgba(0, 0, 0, 0.42);
+      filter: brightness(1.06);
+    }
+    button:not(.no-25d):active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #070214;
+    }
+    :root {
+      --accent: #d9ff3f;
+      --accent-2: #bef264;
+      --accent-soft: rgba(217, 255, 63, 0.18);
+      --accent-border: rgba(217, 255, 63, 0.55);
+      --accent-ink: #090314;
+    }
+    .btn-lime {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%) !important;
+      color: var(--accent-ink) !important;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%) !important;
+      color: var(--accent-ink) !important;
+      border-color: var(--accent-border) !important;
+    }
+    .accent-text { color: var(--accent) !important; }
+    .accent-bar { background: linear-gradient(90deg, var(--magenta), var(--accent)) !important; }
+
+    /* Tactile Surface Textures across Background, Cards & Buttons */
+    body.tex-halftone .v-card, body.tex-halftone button:not(.no-25d) {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) !important;
+      background-size: 8px 8px !important;
+    }
+    body.tex-halftone {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+                        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(168, 85, 247, 0.38), transparent),
+                        linear-gradient(180deg, #170838 0%, #0b031c 100%) !important;
+      background-size: 14px 14px, 100% 100%, 100% 100% !important;
+    }
+    body.tex-carbon-grid .v-card, body.tex-carbon-grid button:not(.no-25d) {
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 2px, transparent 2px, transparent 6px) !important;
+    }
+    body.tex-paper-weave .v-card, body.tex-paper-weave button:not(.no-25d) {
+      background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 5px),
+                        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 5px) !important;
+    }
+    body.tex-matte-grain .v-card, body.tex-matte-grain button:not(.no-25d) {
+      background-image: radial-gradient(rgba(255,255,255,0.05) 0.7px, transparent 0.7px), radial-gradient(rgba(0,0,0,0.18) 0.7px, transparent 0.7px) !important;
+      background-size: 6px 6px !important;
+      background-position: 0 0, 3px 3px !important;
+    }
+
+    /* Contrast-Safe 3D Thiings Icon Rules (Zero Color Clashing) */
+    .thiings-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+      transition: transform 0.18s ease;
+    }
+    button:hover .thiings-3d { transform: scale(1.1) rotate(-4deg); }
+    .btn-lime .thiings-3d,
+    .tab-active .thiings-3d,
+    .bg-lime-400 .thiings-3d,
+    .subj-btn.bg-lime-400 .thiings-3d {
+      background: rgba(9, 3, 20, 0.88);
+      border-radius: 7px;
+      padding: 2px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Thiings.co 3D Clay / Glossy Object Icon Wrapper */
+    .thiings-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.38), rgba(255,255,255,0.05) 55%, rgba(0,0,0,0.28) 100%);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -3px 5px rgba(0,0,0,0.35), 0 4px 8px rgba(0,0,0,0.4);
+      padding: 4px;
+    }
+
+    .btn-lime {
+      background: linear-gradient(135deg, #d9ff3f 0%, #bef264 100%);
+      color: #090314;
+      font-weight: 800;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-lime::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+      transform: translateX(-100%);
+      transition: transform 0.55s ease;
+    }
+    .btn-lime:hover::after { transform: translateX(100%); }
+
+    .tab-active {
+      background: linear-gradient(135deg, #d9ff3f 0%, #bef264 100%) !important;
+      color: #090314 !important;
+      font-weight: 800 !important;
+      border-color: #ecfccb !important;
+    }
+    input, select, textarea {
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(167, 139, 250, 0.16);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    body.reduced-motion .v-card-3d:hover,
+    body.reduced-motion button:not(.no-25d):hover,
+    body.reduced-motion button:not(.no-25d):active { transform: none !important; animation: none !important; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-lime-400/30 selection:text-lime-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 v-card rounded-none border-t-0 border-x-0">
+    <div class="max-w-[1520px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl btn-lime flex items-center justify-center shrink-0 shadow">
+          <svg viewBox="0 0 32 32" class="w-6 h-6 drop-shadow"><defs><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#f97316"/><stop offset="100%" stop-color="#e11d48"/></linearGradient></defs><path d="M16 3c3 6 9 8 9 15a9 9 0 1 1-18 0c0-4 2-7 4-9 0 3 2 4 3 4 0-4 2-7 2-10z" fill="url(#tg1)"/><ellipse cx="14" cy="19" rx="3" ry="4.5" fill="#fef08a" opacity="0.85"/></svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-black tracking-tight text-white truncate">NCERT × NEET STUDIO</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-fuchsia-500/25 text-fuchsia-200 border border-fuchsia-400/40">REWARDS EDITION</span>
+          </div>
+          <p id="header-subtitle" class="text-[11px] text-violet-300/80 hidden sm:block truncate">Streaks · Coins · Personalized Syllabus · Curated Science Videos</p>
+        </div>
+      </div>
+
+      <!-- Primary Tabs -->
+      <nav id="main-nav" class="flex items-center gap-1 bg-[#12062a] p-1 rounded-2xl border border-violet-500/30 shrink-0 overflow-x-auto">
+        <button data-view="learn" class="nav-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 border border-transparent transition whitespace-nowrap tab-active">
+          <i data-lucide="play-circle" class="w-3.5 h-3.5"></i><span>Learn Studio</span>
+        </button>
+        <button data-view="search" class="nav-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 border border-transparent text-violet-200 hover:text-white transition whitespace-nowrap">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i><span>Search &amp; Fetch</span>
+        </button>
+        <button data-view="rewards" class="nav-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 border border-transparent text-violet-200 hover:text-white transition whitespace-nowrap">
+          <i data-lucide="trophy" class="w-3.5 h-3.5"></i><span>Wallet &amp; Streaks</span>
+        </button>
+        <button data-view="integrations" class="nav-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 border border-transparent text-violet-200 hover:text-white transition whitespace-nowrap">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i><span>Integrations</span>
+        </button>
+        <button data-view="roadmap" class="nav-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 border border-transparent text-violet-200 hover:text-white transition whitespace-nowrap">
+          <i data-lucide="map" class="w-3.5 h-3.5"></i><span>Roadmap</span>
+        </button>
+      </nav>
+
+      <!-- Right Action Pills -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#12062a] border border-amber-400/40 text-xs font-extrabold text-amber-300">
+          <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="header-coins">0</span>
+          <span class="text-violet-500">|</span>
+          <i data-lucide="zap" class="w-3.5 h-3.5 text-lime-300"></i>
+          <span id="xp-count" class="text-lime-300">0 XP</span>
+        </div>
+        <button id="toggle-sound-btn" class="p-2 rounded-xl bg-[#1b0c3a] border border-violet-500/35 text-violet-200 hover:text-lime-300" title="Toggle Sounds">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button id="toggle-customize-btn" class="p-2 rounded-xl bg-[#1b0c3a] border border-violet-500/35 text-violet-200 hover:text-lime-300" title="ADHD & Widget Customizer">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+        <button id="open-tutorial-btn" class="hidden md:flex p-2 rounded-xl bg-[#1b0c3a] border border-violet-500/35 text-violet-200 hover:text-amber-300" title="Personalized Setup Guide">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+        </button>
+        <button id="open-sessions-modal-btn" class="btn-lime px-3 py-1.5 rounded-xl text-xs flex items-center gap-1">
+          <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">New Session</span>
+        </button>
+        <button id="open-url-modal-btn" class="hidden xl:flex px-2.5 py-1.5 rounded-xl bg-[#1b0c3a] border border-violet-500/40 text-violet-200 text-xs font-bold items-center gap-1">
+          <i data-lucide="link" class="w-3.5 h-3.5"></i><span>Load URL</span>
+        </button>
+        <button id="toggle-ai-panel-btn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white text-xs font-extrabold flex items-center gap-1.5">
+          <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Nova AI</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Shell -->
+  <div class="flex-1 max-w-[1520px] w-full mx-auto flex gap-4 p-3 sm:p-5 items-start">
+    <main class="flex-1 min-w-0 space-y-4">
+
+      <!-- VIEW 1: LEARN STUDIO -->
+      <section id="view-learn" class="view-section grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- Left Sidebar: Subject Unsplash Cover, Sessions/Subtopics & Widgets -->
+        <aside class="lg:col-span-4 xl:col-span-3 flex flex-col gap-3.5 focus-dimmable">
+          <div class="v-card rounded-2xl p-3.5 flex flex-col gap-3">
+            <!-- Unsplash Subject Cover -->
+            <div class="relative rounded-xl overflow-hidden border border-violet-400/35 h-28 bg-[#12062a] group">
+              <div class="absolute inset-0 bg-gradient-to-br from-violet-900 to-fuchsia-950 flex items-center justify-center"><i data-lucide="atom" class="w-8 h-8 text-lime-300/50"></i></div>
+              <img id="subject-cover-img" src="https://images.unsplash.com/photo-1544745494-3d8dd3fa1564?auto=format&fit=crop&w=800&q=80" alt="" onerror="this.style.display='none'" class="relative z-10 w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#0d041f] via-[#0d041f]/30 to-transparent"></div>
+              <div class="absolute bottom-2 left-2.5 right-2.5 z-30 flex items-center justify-between">
+                <span id="cover-subject-label" class="text-sm font-black tracking-wide text-white">PHYSICS</span>
+                <button id="toggle-chunk-mode-btn" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-lime-400 text-slate-950">Chunk Mode: ON</button>
+              </div>
+            </div>
+
+            <!-- Subject Pills -->
+            <div id="subject-pills" class="grid grid-cols-3 gap-1.5">
+              <button data-subject="Physics" class="subj-btn py-1.5 px-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1 bg-lime-400 text-slate-950 border-lime-200"><i data-lucide="atom" class="w-3.5 h-3.5"></i><span>Physics</span></button>
+              <button data-subject="Chemistry" class="subj-btn py-1.5 px-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1 bg-[#12062a] border-violet-500/30 text-violet-200"><i data-lucide="flask-conical" class="w-3.5 h-3.5"></i><span>Chemistry</span></button>
+              <button data-subject="Biology" class="subj-btn py-1.5 px-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1 bg-[#12062a] border-violet-500/30 text-violet-200"><i data-lucide="dna" class="w-3.5 h-3.5"></i><span>Biology</span></button>
+            </div>
+
+            <!-- Active Session / Chapter Dropdown -->
+            <div>
+              <label for="chapter-select" class="block text-[11px] font-bold uppercase tracking-wider text-violet-300 mb-1">Active Study Session</label>
+              <select id="chapter-select" class="w-full bg-[#12062a] border border-violet-500/40 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-lime-400"></select>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="bg-[#12062a] rounded-xl p-2.5 border border-violet-500/25">
+              <div class="flex items-center justify-between text-[11px] mb-1.5">
+                <span class="text-violet-300 font-medium">Chapter Mastery</span>
+                <span id="chapter-progress-text" class="font-extrabold text-lime-300">0 / 0 chunks</span>
+              </div>
+              <div class="w-full h-2 bg-[#090218] rounded-full overflow-hidden">
+                <div id="chapter-progress-bar" class="h-full bg-gradient-to-r from-fuchsia-500 to-lime-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Micro-Subtopics List -->
+            <div class="flex flex-col gap-1.5 max-h-[280px] overflow-y-auto pr-1" id="subtopic-list"></div>
+
+            <!-- Continue CTA -->
+            <button id="continue-subtopic-btn" class="btn-lime w-full py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2">
+              <span>Continue to Next Subtopic</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Left Sidebar Widgets (12-Toy Fidget Arcade, Sprint Timer, Rank/Quests, Scratchpad) -->
+          <section id="widgets-strip" class="flex flex-col gap-3 focus-dimmable"></section>
+        </aside>
+
+        <!-- Center & Right Workspace -->
+        <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
+          <!-- Subtopic Banner -->
+          <div class="v-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="current-subject-badge" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-fuchsia-500/25 text-fuchsia-200 border border-fuchsia-400/40">Physics</span>
+                <span id="current-subtopic-code" class="px-2 py-0.5 rounded-lg bg-lime-400/20 text-lime-300 border border-lime-400/40 text-xs font-mono font-bold">READY</span>
+                <span id="current-chapter-label" class="text-xs text-violet-300 truncate">Your Library</span>
+              </div>
+              <h2 id="current-subtopic-title" class="text-base sm:text-lg font-extrabold text-white mt-1">Create a New Session to Begin</h2>
+            </div>
+            <button id="mark-complete-btn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-lime-400/50 bg-lime-400/15 hover:bg-lime-400/25 text-lime-300 flex items-center gap-1.5 shrink-0">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>Mark Learned</span>
+            </button>
+          </div>
+
+          <!-- Player + Multiple Angles Shelf -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+            <div class="xl:col-span-7 flex flex-col gap-3">
+              <div class="v-card rounded-2xl overflow-hidden">
+                <div class="relative w-full aspect-video bg-[#090218]">
+                  <div id="yt-player-mount" class="w-full h-full"></div>
+                </div>
+                <div class="p-3 bg-[#12062a] border-t border-violet-500/25 flex flex-wrap items-center justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <div id="active-video-title" class="text-xs sm:text-sm font-bold text-white truncate">Select or create a session</div>
+                    <div id="active-video-meta" class="text-[11px] text-violet-300 flex items-center gap-2 mt-0.5 flex-wrap"></div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button data-speed="0.75" class="speed-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-[#1b0c3a] text-violet-200">0.75x</button>
+                    <button data-speed="1" class="speed-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-lime-400 text-slate-950">1x</button>
+                    <button data-speed="1.25" class="speed-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-[#1b0c3a] text-violet-200">1.25x</button>
+                    <button data-speed="1.5" class="speed-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-[#1b0c3a] text-violet-200">1.5x</button>
+                    <a id="open-yt-external" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="ml-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-[#1b0c3a] text-violet-200 flex items-center gap-1">
+                      <i data-lucide="external-link" class="w-3 h-3"></i><span>YouTube</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="v-card rounded-2xl p-3.5 text-xs space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-lime-300 flex items-center gap-1.5"><i data-lucide="eye" class="w-4 h-4"></i>Visual Intuition</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-200">Infotainment First</span>
+                </div>
+                <p id="active-video-why" class="text-violet-200/90 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Multiple Angles Shelf -->
+            <div class="xl:col-span-5 flex flex-col">
+              <div class="v-card rounded-2xl p-3.5 flex flex-col gap-2.5 h-full">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-white flex items-center gap-1.5"><i data-lucide="layers" class="w-4 h-4 text-lime-300"></i>Multiple Angles for This Subtopic</span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="chunk-video-count" class="text-[11px] font-bold text-lime-300">0 picks</span>
+                    <button id="add-to-subtopic-btn" class="btn-lime px-2 py-1 rounded-lg text-[10px] flex items-center gap-1">
+                      <i data-lucide="plus" class="w-3 h-3"></i><span>Add Pick</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="video-picks-list" class="flex flex-col gap-2.5 overflow-y-auto max-h-[395px] pr-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Read & Learn Dock -->
+          <div class="v-card rounded-2xl overflow-hidden">
+            <div class="flex items-center justify-between border-b border-violet-500/25 px-3 sm:px-4 pt-2.5 gap-2 flex-wrap">
+              <div class="flex items-center gap-1">
+                <button data-dock="transcript" class="dock-btn px-3 py-2 text-xs font-bold border-b-2 border-lime-400 text-lime-300 flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Read Transcript</span></button>
+                <button data-dock="notes" class="dock-btn px-3 py-2 text-xs font-bold border-b-2 border-transparent text-violet-300 flex items-center gap-1.5"><i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i><span>Smart Notes</span></button>
+                <button data-dock="quiz" class="dock-btn px-3 py-2 text-xs font-bold border-b-2 border-transparent text-violet-300 flex items-center gap-1.5"><i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i><span>Checkpoint</span></button>
+              </div>
+              <div class="pb-2 flex items-center gap-1.5 flex-wrap">
+                <button id="fetch-wiki-primer-btn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40 flex items-center gap-1"><i data-lucide="book-open" class="w-3 h-3"></i><span>Wiki Primer</span></button>
+                <button id="export-anki-btn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/40 flex items-center gap-1"><i data-lucide="layers" class="w-3 h-3"></i><span>Anki .csv</span></button>
+                <button id="export-obsidian-btn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-lime-400/20 text-lime-200 border border-lime-400/40 flex items-center gap-1"><i data-lucide="download" class="w-3 h-3"></i><span>Obsidian .md</span></button>
+              </div>
+            </div>
+
+            <div id="dock-transcript" class="dock-panel p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="transcript-search-input" type="text" placeholder="Search transcript or cues (click timestamp to seek)..." class="flex-1 bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-lime-400" />
+                <button id="toggle-transcript-import-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1b0c3a] border border-violet-500/35 text-violet-200 shrink-0">Import / Paste Transcript</button>
+              </div>
+              <div id="transcript-import-box" class="hidden bg-[#12062a] border border-violet-500/35 rounded-xl p-3 space-y-2">
+                <textarea id="transcript-paste-area" rows="3" class="w-full bg-[#090218] border border-violet-500/30 rounded-lg p-2 text-xs text-white font-mono" placeholder="[00:01:15] Key explanation..."></textarea>
+                <div class="flex justify-end gap-2">
+                  <button id="cancel-transcript-import-btn" class="px-2.5 py-1 rounded-lg text-xs bg-slate-800 text-slate-300">Cancel</button>
+                  <button id="save-transcript-import-btn" class="btn-lime px-3 py-1 rounded-lg text-xs">Parse &amp; Load</button>
+                </div>
+              </div>
+              <div id="transcript-lines" class="max-h-52 overflow-y-auto space-y-1.5 pr-1"></div>
+            </div>
+
+            <div id="dock-notes" class="dock-panel hidden p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="note-timestamp-input" type="text" value="00:00" class="w-24 bg-[#12062a] border border-violet-500/35 rounded-xl px-2.5 py-1.5 text-xs font-mono text-lime-300" />
+                <button id="grab-time-btn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#1b0c3a] text-violet-200">Sync Time</button>
+                <input id="note-text-input" type="text" placeholder="Write a visual insight or NCERT link..." class="flex-1 bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-1.5 text-xs text-white" />
+                <button id="add-note-btn" class="btn-lime px-3.5 py-1.5 rounded-xl text-xs">Save Note</button>
+              </div>
+              <div id="notes-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
+            </div>
+
+            <div id="dock-quiz" class="dock-panel hidden p-4 space-y-3">
+              <div id="quiz-container"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SEARCH & FETCH HUB -->
+      <section id="view-search" class="view-section hidden space-y-4">
+        <div class="v-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i data-lucide="radar" class="w-5 h-5 text-lime-300"></i>Live YouTube Search &amp; Quality Scorer</h2>
+              <p class="text-xs text-violet-300">Search using your BYOK YouTube Data API v3 or keyless Piped HTTPS, filtered against coaching marathons and AI slop.</p>
+            </div>
+            <select id="search-engine-select" class="bg-[#12062a] border border-violet-500/40 rounded-xl px-3 py-1.5 text-xs font-bold text-lime-300">
+              <option value="piped">Keyless Piped HTTPS (Live)</option>
+              <option value="youtube_api">YouTube Data API v3 (BYOK)</option>
+              <option value="curated">My Session Videos</option>
+            </select>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="live-search-input" type="text" placeholder="Search any NCERT/NEET concept, e.g. 'Faraday induction', 'Calvin cycle'..." class="flex-1 bg-[#12062a] border border-violet-500/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lime-400" />
+            <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-violet-200 cursor-pointer">
+              <input id="anti-coaching-toggle" type="checkbox" checked class="accent-lime-400" /><span>Filter Coaching / Slop</span>
+            </label>
+            <button id="run-search-btn" class="btn-lime px-5 py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i><span>Search &amp; Score</span></button>
+          </div>
+          <div id="search-status-bar" class="text-xs text-violet-300">Ready to search live YouTube infotainment videos.</div>
+          <div id="search-results-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: WALLET & STREAKS (Trophy UI + Loyalty Patterns) -->
+      <section id="view-rewards" class="view-section hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 v-card rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-300">Daily Streak &amp; Rank</div>
+                <h2 id="trophy-rank-title" class="text-xl font-black text-white mt-0.5">Level 1 · Curious Spark</h2>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-fuchsia-500 flex items-center justify-center shadow">
+                <svg viewBox="0 0 32 32" class="w-7 h-7 drop-shadow"><defs><linearGradient id="tg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fb923c"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs><path d="M16 3c3 6 9 8 9 15a9 9 0 1 1-18 0c0-4 2-7 4-9 0 3 2 4 3 4 0-4 2-7 2-10z" fill="url(#tg2)"/><ellipse cx="14" cy="19" rx="3" ry="4.5" fill="#fffbeb" opacity="0.8"/></svg>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs"><span class="text-violet-300">XP to Next Level</span><span id="trophy-xp-label" class="font-bold text-lime-300">0 / 250 XP</span></div>
+              <div class="w-full h-2.5 bg-[#090218] rounded-full overflow-hidden border border-violet-500/30">
+                <div id="trophy-xp-bar" class="h-full bg-gradient-to-r from-fuchsia-500 to-lime-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="bg-[#12062a] border border-violet-500/30 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-white flex items-center gap-1.5"><i data-lucide="flame" class="w-4 h-4 text-amber-400"></i><span id="streak-days-text">1 Day Streak</span></span>
+                <button id="claim-daily-coins-btn" class="btn-lime px-3 py-1 rounded-lg text-[11px]">Claim +50 Coins</button>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold" id="streak-week-row"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-violet-200">Trophy Milestones</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="trophy-badges-grid"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 v-card rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Total Coin Balance</div>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <i data-lucide="coins" class="w-6 h-6 text-amber-400"></i>
+                  <span id="wallet-coins-count" class="text-2xl font-black text-white">0 Coins</span>
+                </div>
+              </div>
+              <span class="text-xs text-violet-300">Earn coins from chunks, quizzes &amp; streaks</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="rewards-store-grid"></div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-violet-200">Wallet Activity</div>
+              <div id="wallet-activity-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: INTEGRATIONS & BYOK -->
+      <section id="view-integrations" class="view-section hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 v-card rounded-2xl p-5 space-y-4">
+            <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i data-lucide="key-round" class="w-5 h-5 text-lime-300"></i>BYOK Providers &amp; Advanced Endpoints</h2>
+
+            <div class="bg-[#12062a] border border-violet-500/30 rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">1. YouTube Data API v3 Key</span>
+                <span id="yt-api-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">Not Configured</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <input id="yt-api-key-input" type="password" placeholder="AIzaSy..." class="flex-1 min-w-[180px] bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+                <button id="save-api-key-btn" class="btn-lime px-3.5 py-2 rounded-xl text-xs">Save Key</button>
+                <button id="test-yt-key-btn" class="px-3 py-2 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-100 text-xs font-bold">Test</button>
+                <button id="clear-api-key-btn" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs">Clear</button>
+              </div>
+              <div id="yt-test-result" class="text-[11px] text-violet-300 hidden"></div>
+            </div>
+
+            <div class="bg-[#12062a] border border-violet-500/30 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">2. AI Provider BYOK (9 Providers + Custom API)</span>
+                <span id="ai-api-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300">Local Smart Mode</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="ai-provider-select" class="bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-lime-300 font-bold">
+                  <option value="local">Built-in Local Tutor</option>
+                  <option value="gemini">Google Gemini API</option>
+                  <option value="openai">OpenAI (GPT-4o / o3)</option>
+                  <option value="anthropic">Anthropic Claude</option>
+                  <option value="groq">Groq (Llama / Mixtral)</option>
+                  <option value="openrouter">OpenRouter (100+ Models)</option>
+                  <option value="mistral">Mistral AI</option>
+                  <option value="deepseek">DeepSeek API</option>
+                  <option value="together">Together AI</option>
+                  <option value="custom">Custom OpenAI-Compatible API</option>
+                </select>
+                <input id="ai-api-key-input" type="password" placeholder="Paste API key..." class="sm:col-span-2 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-violet-300 mb-1">Base URL</label>
+                  <input id="ai-base-url-input" type="text" placeholder="https://api.openai.com/v1" class="w-full bg-[#090218] border border-violet-500/30 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-violet-300 mb-1">Model Name</label>
+                  <input id="ai-model-input" type="text" placeholder="gpt-4o-mini" class="w-full bg-[#090218] border border-violet-500/30 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="ai-test-result" class="text-[11px] text-violet-300"></span>
+                <div class="flex gap-2 ml-auto">
+                  <button id="clear-ai-key-btn" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs">Reset</button>
+                  <button id="test-ai-conn-btn" class="px-3.5 py-1.5 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-100 text-xs font-bold">Test Connection</button>
+                  <button id="save-ai-key-btn" class="btn-lime px-3.5 py-1.5 rounded-xl text-xs">Save AI Config</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-[#12062a] border border-violet-500/30 rounded-xl p-4 space-y-2">
+              <span class="text-xs font-bold text-white">3. Quick YouTube URL Fetcher</span>
+              <div class="flex gap-2">
+                <input id="quick-url-input" type="text" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+                <button id="fetch-url-btn" class="btn-lime px-4 py-2 rounded-xl text-xs">Fetch &amp; Load</button>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2">
+              <button id="export-json-btn" class="px-3 py-1.5 rounded-xl bg-[#1b0c3a] border border-violet-500/35 text-violet-200 text-xs font-bold">Export JSON</button>
+              <button id="reset-progress-btn" class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold">Reset Progress</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 v-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-sm font-extrabold text-white">Integration Matrix</h3>
+            <div class="space-y-2.5 text-xs" id="integration-matrix"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: MY STUDY ROADMAP -->
+      <section id="view-roadmap" class="view-section hidden space-y-4">
+        <div class="v-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i data-lucide="map" class="w-5 h-5 text-lime-300"></i>My Study Roadmap</h2>
+              <p class="text-xs text-violet-300">Live progress across your sessions and custom milestones.</p>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap" id="roadmap-filters">
+              <button data-phase="all" class="rm-filter px-3 py-1 rounded-lg text-xs font-bold bg-lime-400 text-slate-950">All</button>
+              <button data-phase="Completed" class="rm-filter px-3 py-1 rounded-lg text-xs font-bold bg-[#12062a] text-violet-200 border border-violet-500/30">Completed</button>
+              <button data-phase="In Progress" class="rm-filter px-3 py-1 rounded-lg text-xs font-bold bg-[#12062a] text-violet-200 border border-violet-500/30">In Progress</button>
+              <button data-phase="Planned" class="rm-filter px-3 py-1 rounded-lg text-xs font-bold bg-[#12062a] text-violet-200 border border-violet-500/30">Planned</button>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 bg-[#12062a] p-3 rounded-xl border border-violet-500/30">
+            <input id="rm-new-title" type="text" placeholder="Add a personal study milestone..." class="flex-1 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+            <select id="rm-new-subject" class="bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-lime-300 font-bold">
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+            </select>
+            <button id="rm-add-btn" class="btn-lime px-4 py-2 rounded-xl text-xs shrink-0">Add Milestone</button>
+          </div>
+          <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Collapsible Nova AI Sidekick -->
+    <aside id="ai-sidekick-panel" class="hidden w-full lg:w-80 xl:w-96 shrink-0 v-card rounded-2xl flex flex-col overflow-hidden sticky top-[72px] max-h-[calc(100vh-92px)]">
+      <div class="p-3.5 bg-gradient-to-r from-fuchsia-600/30 to-violet-600/30 border-b border-violet-500/30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl btn-lime flex items-center justify-center"><i data-lucide="bot" class="w-4 h-4 text-slate-950"></i></div>
+          <div>
+            <div class="text-xs font-extrabold text-white">Nova AI Sidekick</div>
+            <div id="ai-mode-label" class="text-[10px] text-lime-300 font-semibold">Context-Aware</div>
+          </div>
+        </div>
+        <button id="close-ai-panel-btn" class="p-1 rounded-lg text-violet-300 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-2.5 border-b border-violet-500/25 flex flex-wrap gap-1.5" id="ai-quick-chips">
+        <button data-prompt="Explain this subtopic with a vivid visual analogy" class="ai-chip px-2 py-1 rounded-lg bg-[#12062a] border border-violet-500/35 text-[10px] font-bold text-lime-300">Visual Analogy</button>
+        <button data-prompt="Summarize the active video cues" class="ai-chip px-2 py-1 rounded-lg bg-[#12062a] border border-violet-500/35 text-[10px] font-bold text-fuchsia-300">Summarize</button>
+        <button data-prompt="Give me a NEET trap to watch out for" class="ai-chip px-2 py-1 rounded-lg bg-[#12062a] border border-violet-500/35 text-[10px] font-bold text-amber-300">NEET Trap</button>
+      </div>
+      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3 space-y-2.5 min-h-[240px]"></div>
+      <div class="p-3 border-t border-violet-500/25 flex gap-2 bg-[#12062a]">
+        <input id="ai-chat-input" type="text" placeholder="Ask Nova..." class="flex-1 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+        <button id="ai-send-btn" class="btn-lime px-3 py-2 rounded-xl text-xs shrink-0"><i data-lucide="send" class="w-3.5 h-3.5"></i></button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Customizer Modal (ADHD, Sound, Widgets — single unified Violet-Lime theme) -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#070214]/85 backdrop-blur-sm p-4">
+    <div class="v-card rounded-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-lime-300"></i>Sensory &amp; Widget Controls</h3>
+        <button id="close-customize-btn" class="text-violet-300 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+            <!-- Curated Accent Color Swatches -->
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-violet-200">Curated Accent Color</span>
+        <div class="grid grid-cols-6 gap-2" id="accent-picker">
+          <button data-accent="lime" title="Electric Lime" class="accent-swatch h-8 rounded-xl border-2 border-white" style="background: linear-gradient(135deg, #d9ff3f, #bef264)"></button>
+          <button data-accent="cyan" title="Cyber Cyan" class="accent-swatch h-8 rounded-xl border-2 border-transparent" style="background: linear-gradient(135deg, #22d3ee, #67e8f9)"></button>
+          <button data-accent="magenta" title="Magenta Pulse" class="accent-swatch h-8 rounded-xl border-2 border-transparent" style="background: linear-gradient(135deg, #f472b6, #e879f9)"></button>
+          <button data-accent="amber" title="Solar Amber" class="accent-swatch h-8 rounded-xl border-2 border-transparent" style="background: linear-gradient(135deg, #fbbf24, #fde047)"></button>
+          <button data-accent="mint" title="Emerald Mint" class="accent-swatch h-8 rounded-xl border-2 border-transparent" style="background: linear-gradient(135deg, #34d399, #6ee7b7)"></button>
+          <button data-accent="coral" title="Coral Flame" class="accent-swatch h-8 rounded-xl border-2 border-transparent" style="background: linear-gradient(135deg, #fb7185, #fda4af)"></button>
+        </div>
+      </div>
+
+      <!-- Surface Texture Selector -->
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-violet-200">Textured UI Appearance</span>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5" id="texture-picker">
+          <button data-tex="smooth" class="tex-opt py-1.5 px-2 rounded-xl border border-lime-400 bg-[#12062a] text-[11px] font-bold text-white">Smooth Glass</button>
+          <button data-tex="halftone" class="tex-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[11px] font-bold text-violet-200">Halftone Dots</button>
+          <button data-tex="matte-grain" class="tex-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[11px] font-bold text-violet-200">Matte Grain</button>
+          <button data-tex="carbon-grid" class="tex-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[11px] font-bold text-violet-200">Carbon Grid</button>
+          <button data-tex="paper-weave" class="tex-opt py-1.5 px-2 rounded-xl border border-violet-500/30 bg-[#12062a] text-[11px] font-bold text-violet-200">Linen Weave</button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 cursor-pointer text-xs text-white">
+          <span>ADHD Dyslexia-Friendly Font (Lexend)</span>
+          <input id="opt-adhd-font" type="checkbox" class="accent-lime-400 w-4 h-4" />
+        </label>
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 cursor-pointer text-xs text-white">
+          <span>Hyperfocus Spotlight (Dim Distractions)</span>
+          <input id="opt-adhd-focus" type="checkbox" class="accent-lime-400 w-4 h-4" />
+        </label>
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 cursor-pointer text-xs text-white">
+          <span>Reduced Motion</span>
+          <input id="opt-reduced-motion" type="checkbox" class="accent-lime-400 w-4 h-4" />
+        </label>
+      </div>
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-violet-200">Left Sidebar Widgets</span>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><input type="checkbox" data-widget="fidget" class="widget-toggle accent-lime-400" checked /><span>12-Toy Fidget Arcade</span></label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><input type="checkbox" data-widget="pomodoro" class="widget-toggle accent-lime-400" checked /><span>Sprint Timer</span></label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><input type="checkbox" data-widget="quests" class="widget-toggle accent-lime-400" checked /><span>Streak &amp; Rank</span></label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><input type="checkbox" data-widget="scratchpad" class="widget-toggle accent-lime-400" /><span>Scratchpad</span></label>
+        </div>
+      </div>
+      <div class="flex justify-end"><button id="done-customize-btn" class="btn-lime px-4 py-2 rounded-xl text-xs">Done</button></div>
+    </div>
+  </div>
+
+  <!-- Sessions & AI Syllabus Generator + Bin Modal -->
+  <div id="sessions-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#070214]/85 backdrop-blur-sm p-4">
+    <div class="v-card rounded-2xl max-w-2xl w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="layers" class="w-5 h-5 text-lime-300"></i>Study Sessions &amp; AI Syllabus Mapper</h3>
+        <button id="close-sessions-modal-btn" class="text-violet-300 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex gap-2 border-b border-violet-500/25 pb-2 flex-wrap">
+        <button id="sess-tab-create" class="btn-lime px-3 py-1.5 rounded-xl text-xs">Create New Session</button>
+        <button id="sess-tab-manage" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#12062a] text-violet-200">Manage Saved Sessions</button>
+        <button id="sess-tab-bin" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#12062a] text-violet-200 flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Bin (<span id="bin-count">0</span>)</span></button>
+      </div>
+      <div id="sess-panel-create" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-violet-200 mb-1">Chapter or Topic Name</label>
+            <input id="new-sess-chapter-input" type="text" placeholder="e.g. Electrostatics, Aldehydes & Ketones, Human Reproduction..." class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-violet-200 mb-1">Subject</label>
+            <select id="new-sess-subject-select" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs font-bold text-lime-300">
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-violet-200 mb-1">Session Scope</label>
+            <select id="new-sess-mode-select" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs font-bold text-white">
+              <option value="full">Full Chapter (Complete Syllabus)</option>
+              <option value="resume">Continue In Between Chapter</option>
+              <option value="single">Single Topic Focus</option>
+            </select>
+          </div>
+          <div id="new-sess-start-wrap" class="hidden">
+            <label class="block text-[11px] font-bold text-violet-200 mb-1">Resume From Topic</label>
+            <input id="new-sess-start-input" type="text" placeholder="e.g. Gauss Law or 1.3" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+        <button id="generate-syllabus-btn" class="btn-lime w-full py-2.5 rounded-xl text-xs flex items-center justify-center gap-2"><i data-lucide="wand-sparkles" class="w-4 h-4"></i><span>Generate Complete Topics &amp; Micro-Subtopics</span></button>
+        <div id="generated-syllabus-preview" class="hidden space-y-2.5 bg-[#12062a] border border-violet-500/30 rounded-xl p-3">
+          <div class="flex items-center justify-between">
+            <span id="gen-preview-title" class="text-xs font-bold text-lime-300">Generated Syllabus Tree</span>
+            <button id="add-custom-subtopic-btn" class="px-2 py-1 rounded-lg bg-[#1b0c3a] text-[10px] font-bold text-violet-200">+ Add Subtopic</button>
+          </div>
+          <div id="gen-subtopics-list" class="max-h-44 overflow-y-auto space-y-1.5"></div>
+          <button id="autofetch-session-vids-btn" class="w-full py-2 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-100 text-xs font-bold">Auto-Fetch Real YouTube Videos for All Subtopics</button>
+          <button id="launch-generated-session-btn" class="btn-lime w-full py-2.5 rounded-xl text-xs">Save Session &amp; Watch Videos</button>
+        </div>
+      </div>
+      <div id="sess-panel-manage" class="hidden space-y-2 max-h-72 overflow-y-auto"><div id="saved-sessions-list" class="space-y-2"></div></div>
+      <div id="sess-panel-bin" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between"><span class="text-xs text-violet-300">Recover or permanently delete sessions.</span><button id="empty-bin-btn" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[11px] font-bold">Empty Bin</button></div>
+        <div id="bin-sessions-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalized 4-Step Onboarding Screen -->
+  <div id="onboarding-screen" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#070214]/95 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+    <div class="v-card rounded-3xl max-w-xl w-full p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl btn-lime flex items-center justify-center"><i data-lucide="sparkles" class="w-5 h-5 text-slate-950"></i></div>
+          <div>
+            <div class="text-base font-black text-white">PERSONALIZED STUDIO SETUP</div>
+            <div id="ob-step-label" class="text-[11px] font-bold text-lime-300">STEP 1 OF 4 · YOUR PROFILE</div>
+          </div>
+        </div>
+        <button id="close-ob-btn" class="p-1.5 rounded-lg bg-[#12062a] text-violet-300 hidden"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="w-full h-2 bg-[#090218] rounded-full overflow-hidden border border-violet-500/30"><div id="ob-progress-bar" class="h-full bg-gradient-to-r from-fuchsia-500 to-lime-400 transition-all duration-300" style="width: 25%"></div></div>
+
+      <div id="ob-step-1" class="ob-step space-y-3">
+        <h3 class="text-sm font-extrabold text-white">1. Personalize Your Study Identity</h3>
+        <p class="text-xs text-violet-300">Clean workspace with zero demo clutter. Tell us your name and target track.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block text-[11px] font-bold text-violet-200 mb-1">Your Name</label><input id="ob-name-input" type="text" placeholder="e.g. Aarav" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" /></div>
+          <div><label class="block text-[11px] font-bold text-violet-200 mb-1">Target Track</label><select id="ob-track-select" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-lime-300 font-bold"><option value="NEET UG">NEET UG</option><option value="NCERT Class 11">NCERT Class 11</option><option value="NCERT Class 12">NCERT Class 12</option></select></div>
+        </div>
+        <div><label class="block text-[11px] font-bold text-violet-200 mb-1">Starting Subject</label><select id="ob-subject-select" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white font-bold"><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Biology">Biology</option></select></div>
+      </div>
+
+      <div id="ob-step-2" class="ob-step hidden space-y-2.5">
+        <h3 class="text-sm font-extrabold text-white">2. Sensory, ADHD &amp; Fidget Preferences</h3>
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><span>ADHD Dyslexia-Friendly Font (Lexend)</span><input id="ob-adhd-font" type="checkbox" checked class="accent-lime-400 w-4 h-4" /></label>
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><span>Calming Tactile UI Sounds</span><input id="ob-sound" type="checkbox" checked class="accent-lime-400 w-4 h-4" /></label>
+        <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#12062a] border border-violet-500/30 text-xs text-white cursor-pointer"><span>Enable 12-Toy Fidget Arcade &amp; Sprint Timer</span><input id="ob-widgets" type="checkbox" checked class="accent-lime-400 w-4 h-4" /></label>
+      </div>
+
+      <div id="ob-step-3" class="ob-step hidden space-y-2.5">
+        <h3 class="text-sm font-extrabold text-white">3. Connect Your Keys (BYOK)</h3>
+        <input id="ob-yt-key" type="password" placeholder="YouTube Data API v3 Key (Optional)" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select id="ob-ai-provider" class="bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-lime-300 font-bold">
+            <option value="gemini">Google Gemini</option><option value="openai">OpenAI</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option><option value="anthropic">Anthropic</option><option value="mistral">Mistral</option><option value="deepseek">DeepSeek</option><option value="together">Together AI</option><option value="custom">Custom API</option><option value="local">Local Engine</option>
+          </select>
+          <input id="ob-ai-key" type="password" placeholder="AI API Key (Optional)" class="sm:col-span-2 bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+        </div>
+      </div>
+
+      <div id="ob-step-4" class="ob-step hidden space-y-2.5">
+        <h3 class="text-sm font-extrabold text-white">4. Create Your First Study Session</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="ob-chapter-input" type="text" placeholder="Chapter/Topic (e.g. Electrostatics)" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+          <select id="ob-mode-select" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-lime-300 font-bold">
+            <option value="full">Full Chapter (Complete Syllabus)</option><option value="resume">Continue In Between Chapter</option><option value="single">Single Topic Focus</option>
+          </select>
+        </div>
+        <div id="ob-resume-wrap" class="hidden"><input id="ob-resume-input" type="text" placeholder="Starting Topic (e.g. Gauss Law)" class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" /></div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-violet-500/25">
+        <button id="ob-prev-btn" class="px-3.5 py-2 rounded-xl bg-[#12062a] text-violet-200 text-xs font-bold">Back</button>
+        <button id="ob-next-btn" class="btn-lime px-5 py-2 rounded-xl text-xs">Next Step</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- URL Modal -->
+  <div id="url-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#070214]/85 backdrop-blur-sm p-4">
+    <div class="v-card rounded-2xl max-w-md w-full p-5 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="text-sm font-bold text-white">Pin YouTube Video</h3><button id="close-url-modal-btn" class="text-violet-300"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <input id="modal-url-input" type="text" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-[#12062a] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
+      <div class="flex justify-end gap-2">
+        <button id="cancel-url-modal-btn" class="px-3 py-1.5 rounded-xl text-xs bg-[#12062a] text-violet-200">Cancel</button>
+        <button id="confirm-url-modal-btn" class="btn-lime px-4 py-1.5 rounded-xl text-xs">Fetch &amp; Pin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1b0c3a] border border-lime-400/60 text-xs font-bold text-lime-200 shadow-2xl">
+    <i data-lucide="sparkles" class="w-4 h-4 text-lime-300"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const UNSPLASH_COVERS = {
+      Physics: 'https://images.unsplash.com/photo-1544745494-3d8dd3fa1564?auto=format&fit=crop&w=800&q=80',
+      Chemistry: 'https://images.unsplash.com/photo-1758876569703-ea9b21463691?auto=format&fit=crop&w=800&q=80',
+      Biology: 'https://images.unsplash.com/photo-1581539250439-c96689b516dd?auto=format&fit=crop&w=800&q=80'
+    };
+
+    const AI_PROVIDER_DEFAULTS = {
+      local: { baseUrl: '', model: 'local-concept-engine' },
+      gemini: { baseUrl: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.5-flash' },
+      openai: { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+      anthropic: { baseUrl: 'https://api.anthropic.com/v1', model: 'claude-3-5-sonnet-latest' },
+      groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
+      openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini' },
+      mistral: { baseUrl: 'https://api.mistral.ai/v1', model: 'mistral-small-latest' },
+      deepseek: { baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+      together: { baseUrl: 'https://api.together.xyz/v1', model: 'meta-llama/Llama-3.3-70B-Instruct-Turbo' },
+      custom: { baseUrl: 'https://api.example.com/v1', model: 'custom-model' }
+    };
+
+    const FIDGET_TOYS = [
+      { id: 'popit', name: 'Pop-It Grid', icon: 'grid-3x3' },
+      { id: 'wheel', name: 'Spin Wheel', icon: 'disc-3' },
+      { id: 'switches', name: 'Switches', icon: 'toggle-right' },
+      { id: 'dial', name: 'Detent Dial', icon: 'gauge' },
+      { id: 'slider', name: 'Slide Bar', icon: 'sliders-horizontal' },
+      { id: 'keypad', name: 'Mech Keys', icon: 'keyboard' },
+      { id: 'squish', name: 'Squish Orb', icon: 'circle-dot' },
+      { id: 'coin', name: 'Flip Coin', icon: 'coins' },
+      { id: 'clicker', name: 'Tally Click', icon: 'plus-circle' },
+      { id: 'beads', name: 'Bead Chain', icon: 'ellipsis' },
+      { id: 'seesaw', name: 'Rocker', icon: 'scale' },
+      { id: 'breathe', name: 'Calm Ring', icon: 'wind' }
+    ];
+
+    const REWARD_ITEMS = [
+      { id: 'focus-boost', name: 'Double XP Pass', cost: 40, icon: 'zap', desc: 'Chime & +25 bonus XP' },
+      { id: 'mystery-chest', name: 'Mystery Chest', cost: 60, icon: 'gift', desc: 'Random XP + Coin drop' },
+      { id: 'zen-token', name: 'Scholar Token', cost: 80, icon: 'award', desc: 'Adds Scholar badge to ledger' }
+    ];
+
+    const INTEGRATION_PILLARS = [
+      { name: 'PLAY', tech: 'YouTube IFrame API', status: 'Active', desc: 'Embedded HD player with speed & seek controls.' },
+      { name: 'FETCH', tech: 'noembed + YouTube videos.list', status: 'Active', desc: 'Metadata fetch & pin into any subtopic.' },
+      { name: 'SEARCH', tech: 'Piped HTTPS + YouTube API v3', status: 'Active', desc: 'Live search with anti-coaching quality filter.' },
+      { name: 'READ', tech: 'Transcript Parser + Wiki Primer', status: 'Active', desc: 'Clickable [MM:SS] lines & Wikipedia summaries.' },
+      { name: 'LEARN', tech: '9-Provider AI + Anki/Obsidian', status: 'Active', desc: 'BYOK syllabus mapper, notes, and exports.' }
+    ];
+
+    const STORAGE_KEY = 'ncert_violet_rewards_v3';
+    let state = {
+      activeView: 'learn',
+      activeSubject: 'Physics',
+      activeChapterId: '',
+      activeSubtopicIndex: 0,
+      activeVideoId: '',
+      activeDock: 'transcript',
+      chunkMode: true,
+      customChapters: [],
+      deletedSessions: [],
+      completedSubtopics: {},
+      xp: 0,
+      coins: 0,
+      streakDays: 1,
+      dailyClaimed: false,
+      walletLog: [],
+      notesByVideo: {},
+      customTranscripts: {},
+      customVideos: {},
+      subtopicExtraVideos: {},
+      quizAnswers: {},
+      roadmapMilestones: [],
+      roadmapFilter: 'all',
+      apiKey: '',
+      aiProvider: 'local',
+      aiApiKey: '',
+      aiBaseUrl: '',
+      aiModel: '',
+      adhdFont: false,
+      adhdFocus: false,
+      reducedMotion: false,
+      soundEnabled: true,
+      widgets: { fidget: true, pomodoro: true, quests: true, scratchpad: false },
+      activeFidgetToy: 'popit',
+      fidgetBubbles: [false,false,false,false,false,false,false,false],
+      fidgetSwitches: [false,true,false,true],
+      fidgetCount: 0,
+      dialAngle: 0, sliderVal: 50, tallyCount: 0, coinSide: 'HEADS', seesawTilt: -6,
+      beadPos: [false,false,true,true,true], mechKeys: [false,false,false,false], squishing: false,
+      scratchpadText: '',
+      aiOpen: false,
+      aiMessages: [{ role: 'assistant', text: 'Hey! I am Nova. Create a session or ask me about any science concept.' }],
+      userName: '',
+      userTrack: 'NEET UG',
+      onboardingCompleted: false
+    };
+
+    let audioCtx = null, ytPlayer = null, ytApiReady = false, currentPlaybackSpeed = 1;
+    let pomoSeconds = 25 * 60, pomoRunning = false, pomoTimer = null, orbRotation = 0, obStep = 1, pendingGeneratedChapter = null;
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        const f = type === 'chime' ? 659.25 : (type === 'pop' ? 480 + Math.random() * 140 : 392);
+        osc.frequency.setValueAtTime(f, now);
+        osc.frequency.exponentialRampToValueAtTime(f * 1.2, now + 0.08);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.start(now); osc.stop(now + 0.15);
+      } catch (_) {}
+    }
+
+    function loadState() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) state = { ...state, ...JSON.parse(r) }; } catch (_) {} }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast'), m = document.getElementById('toast-msg');
+      if (!t || !m) return;
+      m.textContent = msg; t.classList.remove('hidden'); t.classList.add('flex');
+      clearTimeout(window.__tt); window.__tt = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2800);
+    }
+
+    function addCoinsAndLog(amount, label) {
+      state.coins = (state.coins || 0) + amount;
+      state.walletLog = [{ label, amount, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }, ...(state.walletLog || [])].slice(0, 20);
+    }
+
+    function getActiveChapter() { return state.customChapters.find(c => c.id === state.activeChapterId) || state.customChapters[0] || null; }
+    function getActiveSubtopic() { const ch = getActiveChapter(); return ch && ch.subtopics ? (ch.subtopics[state.activeSubtopicIndex] || ch.subtopics[0]) : null; }
+    function getSubtopicVideos(ch, st) { return [...(st.videos || []), ...(state.subtopicExtraVideos[`${ch.id}:${st.code}`] || [])]; }
+    function findVideoById(vid) {
+      if (vid && state.customVideos[vid]) return state.customVideos[vid];
+      for (const ch of state.customChapters) for (const st of ch.subtopics) { const f = getSubtopicVideos(ch, st).find(v => v.id === vid); if (f) return f; }
+      return null;
+    }
+
+    function extractYouTubeId(inp) {
+      const s = (inp || '').trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+    function formatSeconds(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+    function parseTimestampToSeconds(str) { const p = String(str).replace(/[\[\]]/g,'').split(':').map(n=>parseInt(n,10)||0); return p.length===3 ? p[0]*3600+p[1]*60+p[2] : (p.length===2 ? p[0]*60+p[1] : p[0]); }
+    function scoreInfotainmentVideo(title, channel) {
+      let sc = 78; const t = (title||'').toLowerCase(), c = (channel||'').toLowerCase();
+      if (['veritasium','3blue1brown','kurzgesagt','amoeba sisters','ted-ed','steve mould','nilered','minutephysics','crashcourse','scienceclic','yourgenome'].some(x=>c.includes(x))) sc += 20;
+      if (/(animation|visual|experiment|how|why|3d)/i.test(t)) sc += 5;
+      if (['one shot','marathon','ncert line by line','pyq','physics wallah','pw ','allen','unacademy'].some(x=>t.includes(x)||c.includes(x))) sc -= 45;
+      return Math.max(10, Math.min(99, sc));
+    }
+
+    window.onYouTubeIframeAPIReady = () => { ytApiReady = true; initOrLoadPlayer(state.activeVideoId); };
+    (function(){ const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t); })();
+
+    function initOrLoadPlayer(vid) {
+      const mount = document.getElementById('yt-player-mount');
+      if (!mount || !vid) return;
+      if (ytApiReady && window.YT && window.YT.Player) {
+        if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') { ytPlayer.loadVideoById(vid); return; }
+        mount.innerHTML = '<div id="yt-player-inner" class="w-full h-full"></div>';
+        ytPlayer = new YT.Player('yt-player-inner', { videoId: vid, width: '100%', height: '100%', playerVars: { rel: 0, modestbranding: 1 } });
+      } else {
+        mount.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1" title="YouTube" frameborder="0" allowfullscreen></iframe>`;
+      }
+    }
+
+    function seekPlayerTo(timeStr) {
+      const secs = parseTimestampToSeconds(timeStr);
+      playSound('click');
+      if (ytPlayer && typeof ytPlayer.seekTo === 'function') { ytPlayer.seekTo(secs, true); }
+      else { document.getElementById('yt-player-mount').innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(state.activeVideoId)}?start=${secs}&autoplay=1&rel=0" frameborder="0" allowfullscreen></iframe>`; }
+      showToast(`Jumped to ${timeStr}`);
+    }
+
+    function renderAll() {
+      document.body.classList.toggle('adhd-font', !!state.adhdFont);
+      document.body.classList.toggle('adhd-focus', !!state.adhdFocus);
+      document.body.classList.toggle('reduced-motion', !!state.reducedMotion);
+      document.getElementById('opt-adhd-font').checked = !!state.adhdFont;
+      document.getElementById('opt-adhd-focus').checked = !!state.adhdFocus;
+      document.getElementById('opt-reduced-motion').checked = !!state.reducedMotion;
+      document.getElementById('toggle-sound-btn').innerHTML = `<i data-lucide="${state.soundEnabled ? 'volume-2' : 'volume-x'}" class="w-4 h-4"></i>`;
+      if (state.userName) document.getElementById('header-subtitle').textContent = `${state.userName}'s ${state.userTrack} Studio · Streaks & Curated Science`;
+
+      document.getElementById('xp-count').textContent = `${state.xp} XP`;
+      document.getElementById('header-coins').textContent = `${state.coins}`;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('tab-active', b.dataset.view === state.activeView));
+      document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('hidden', s.id !== `view-${state.activeView}`));
+
+      renderSidebar();
+      renderWidgets();
+      renderWorkspace();
+      renderTrophyAndRewards();
+      renderIntegrations();
+      renderRoadmap();
+      renderAIChat();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderSidebar() {
+      document.getElementById('subject-cover-img').src = UNSPLASH_COVERS[state.activeSubject] || UNSPLASH_COVERS.Physics;
+      document.getElementById('cover-subject-label').textContent = state.activeSubject.toUpperCase();
+      document.querySelectorAll('.subj-btn').forEach(b => {
+        const on = b.dataset.subject === state.activeSubject;
+        b.className = `subj-btn py-1.5 px-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1 ${on ? 'bg-lime-400 text-slate-950 border-lime-200' : 'bg-[#12062a] border-violet-500/30 text-violet-200'}`;
+      });
+      const list = state.customChapters.filter(c => c.subject === state.activeSubject);
+      const all = list.length ? list : state.customChapters;
+      const sel = document.getElementById('chapter-select');
+      const ch = getActiveChapter();
+      if (!ch) {
+        sel.innerHTML = '<option value="">No sessions yet — click New Session</option>';
+        document.getElementById('chapter-progress-text').textContent = '0 / 0 chunks';
+        document.getElementById('chapter-progress-bar').style.width = '0%';
+        document.getElementById('subtopic-list').innerHTML = '<div class="p-3 rounded-xl bg-[#12062a] border border-violet-500/25 text-xs text-violet-300 text-center">No active session. Click <strong>New Session</strong> above to generate your syllabus!</div>';
+        return;
+      }
+      sel.innerHTML = all.map(c => `<option value="${c.id}" ${c.id === ch.id ? 'selected' : ''}>${c.title}</option>`).join('');
+      const done = ch.subtopics.filter(st => state.completedSubtopics[`${ch.id}:${st.code}`]).length;
+      document.getElementById('chapter-progress-text').textContent = `${done} / ${ch.subtopics.length} chunks`;
+      document.getElementById('chapter-progress-bar').style.width = `${ch.subtopics.length ? Math.round((done/ch.subtopics.length)*100) : 0}%`;
+      document.getElementById('subtopic-list').innerHTML = ch.subtopics.map((st, idx) => {
+        const cur = idx === state.activeSubtopicIndex, isD = !!state.completedSubtopics[`${ch.id}:${st.code}`];
+        return `<button data-st-idx="${idx}" class="subtopic-item v-card-3d w-full text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 ${cur ? 'bg-violet-500/25 border-lime-400 text-white' : 'bg-[#12062a] border-violet-500/25 text-violet-200'}">
+          <span class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-extrabold shrink-0 ${isD ? 'bg-lime-400 text-slate-950' : 'bg-[#1b0c3a] text-lime-300'}">${isD ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : st.code}</span>
+          <div class="min-w-0 flex-1"><div class="text-xs font-bold leading-snug">${st.title}</div><div class="text-[10px] text-violet-300 mt-0.5">${getSubtopicVideos(ch, st).length} angles</div></div>
+        </button>`;
+      }).join('');
+      document.getElementById('toggle-chunk-mode-btn').textContent = `Chunk Mode: ${state.chunkMode ? 'ON' : 'ALL'}`;
+    }
+
+    function renderWidgets() {
+      const strip = document.getElementById('widgets-strip');
+      const cards = [];
+      if (state.widgets.fidget) {
+        let tb = ''; const t = state.activeFidgetToy;
+        if (t === 'popit') tb = `<div class="grid grid-cols-4 gap-1.5 justify-items-center py-1">${Array.from({length:8}).map((_,i)=>`<button data-bubble="${i}" class="fidget-bubble w-7 h-7 rounded-full border flex items-center justify-center ${state.fidgetBubbles[i] ? 'bg-lime-400/20 border-lime-400 text-lime-300' : 'btn-lime'}"><i data-lucide="${state.fidgetBubbles[i] ? 'check' : 'circle-dot'}" class="w-3.5 h-3.5"></i></button>`).join('')}</div>`;
+        else if (t === 'wheel') tb = `<div class="flex flex-col items-center py-1"><button id="fidget-wheel-btn" class="w-16 h-16 rounded-full border-4 border-[#090218] transition-transform duration-700 flex items-center justify-center" style="background: conic-gradient(#d9ff3f, #d946ef, #8b5cf6, #22d3ee, #fbbf24, #d9ff3f); transform: rotate(${orbRotation}deg)"><div class="w-5 h-5 rounded-full bg-[#090218] border-2 border-white"></div></button></div>`;
+        else if (t === 'switches') tb = `<div class="flex justify-around py-2">${state.fidgetSwitches.map((on,i)=>`<button data-fswitch="${i}" class="fidget-switch w-10 h-6 rounded-full border border-violet-500/40 p-0.5 ${on ? 'bg-lime-400' : 'bg-[#12062a]'}"><div class="w-4 h-4 rounded-full bg-white transition-transform ${on ? 'translate-x-4' : 'translate-x-0'}"></div></button>`).join('')}</div>`;
+        else if (t === 'dial') tb = `<div class="flex flex-col items-center py-1"><button id="fidget-dial-btn" class="w-14 h-14 rounded-full bg-[#12062a] border-2 border-lime-400 flex items-center justify-center transition-transform" style="transform: rotate(${state.dialAngle}deg)"><div class="w-1.5 h-5 bg-lime-400 rounded-full -translate-y-2.5"></div></button></div>`;
+        else if (t === 'slider') tb = `<div class="py-2"><input id="fidget-slider-input" type="range" min="0" max="100" value="${state.sliderVal}" class="w-full accent-lime-400" /></div>`;
+        else if (t === 'keypad') tb = `<div class="grid grid-cols-4 gap-1.5 py-1">${['W','A','S','D'].map((k,i)=>`<button data-mkey="${i}" class="fidget-mkey py-2 rounded-lg text-xs font-extrabold border ${state.mechKeys[i] ? 'btn-lime' : 'bg-[#12062a] text-violet-200 border-violet-500/35'}">${k}</button>`).join('')}</div>`;
+        else if (t === 'squish') tb = `<div class="flex justify-center py-1"><button id="fidget-squish-btn" class="w-16 h-12 rounded-3xl bg-gradient-to-br from-fuchsia-500 to-violet-500 text-white text-[10px] font-extrabold transition-transform ${state.squishing ? 'scale-x-125 scale-y-75' : 'scale-100'}">SQUISH</button></div>`;
+        else if (t === 'coin') tb = `<div class="flex justify-center py-1"><button id="fidget-coin-btn" class="w-14 h-14 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 text-[10px] font-extrabold">${state.coinSide}</button></div>`;
+        else if (t === 'clicker') tb = `<div class="flex items-center justify-between py-1.5 px-2"><span class="text-xl font-black text-lime-300">${state.tallyCount}</span><button id="fidget-tally-btn" class="btn-lime px-3 py-1 rounded-xl text-xs">+1</button></div>`;
+        else if (t === 'beads') tb = `<div class="flex justify-center gap-1 py-2 bg-[#12062a] rounded-xl">${state.beadPos.map((r,i)=>`<button data-bead="${i}" class="fidget-bead w-6 h-6 rounded-full transition-transform ${r ? 'bg-lime-400 translate-x-1' : 'bg-fuchsia-400 -translate-x-1'}"></button>`).join('')}</div>`;
+        else if (t === 'seesaw') tb = `<div class="flex justify-center py-2"><button id="fidget-seesaw-btn" class="w-28 h-6 rounded-full bg-gradient-to-r from-lime-400 to-fuchsia-500 transition-transform" style="transform: rotate(${state.seesawTilt}deg)"></button></div>`;
+        else tb = `<div class="flex justify-center py-1"><div class="w-14 h-14 rounded-full border-4 border-lime-400/60 bg-lime-400/10 animate-pulse flex items-center justify-center text-[10px] font-bold text-lime-300">CALM</div></div>`;
+
+        cards.push(`<div class="v-card rounded-2xl p-3 space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-extrabold text-lime-300 flex items-center gap-1.5"><i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>12-Toy Fidget Arcade</span><span class="text-[10px] text-violet-300">${state.fidgetCount} pops</span></div><div class="grid grid-cols-6 gap-1">${FIDGET_TOYS.map(ft=>`<button data-toy="${ft.id}" title="${ft.name}" class="fidget-toy-sel p-1.5 rounded-lg border flex items-center justify-center ${state.activeFidgetToy===ft.id ? 'btn-lime border-lime-200' : 'bg-[#12062a] text-violet-300 border-violet-500/25'}"><i data-lucide="${ft.icon}" class="w-3 h-3"></i></button>`).join('')}</div>${tb}</div>`);
+      }
+      if (state.widgets.pomodoro) {
+        cards.push(`<div class="v-card rounded-2xl p-3 space-y-1.5"><div class="flex items-center justify-between"><span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5"><i data-lucide="timer" class="w-3.5 h-3.5"></i>Sprint Timer</span><span class="text-[10px] text-violet-300">${pomoRunning?'Running':'Paused'}</span></div><div class="flex items-center justify-between"><span id="pomo-display" class="text-2xl font-black text-white">${formatSeconds(pomoSeconds)}</span><div class="flex gap-1"><button id="pomo-toggle-btn" class="btn-lime px-2.5 py-1 rounded-lg text-xs">${pomoRunning?'Pause':'Start'}</button><button id="pomo-reset-btn" class="px-2 py-1 rounded-lg bg-[#12062a] text-violet-200 text-xs font-bold">15m</button></div></div></div>`);
+      }
+      if (state.widgets.quests) {
+        cards.push(`<div class="v-card rounded-2xl p-3 space-y-1"><div class="flex items-center justify-between"><span class="text-xs font-extrabold text-fuchsia-300 flex items-center gap-1.5"><i data-lucide="flame" class="w-3.5 h-3.5"></i>${state.streakDays} Day Streak</span><span class="text-[10px] font-bold text-amber-300">${state.coins} Coins</span></div><div class="text-[11px] flex justify-between text-violet-200"><span>Chunks Mastered</span><span class="font-bold text-lime-300">${Object.keys(state.completedSubtopics).length}</span></div></div>`);
+      }
+      if (state.widgets.scratchpad) {
+        cards.push(`<div class="v-card rounded-2xl p-3 space-y-1"><div class="text-xs font-extrabold text-violet-200">Quick Scratchpad</div><textarea id="widget-scratchpad-input" rows="2" class="w-full bg-[#12062a] border border-violet-500/30 rounded-lg p-1.5 text-xs text-white">${state.scratchpadText||''}</textarea></div>`);
+      }
+      strip.innerHTML = cards.join('');
+    }
+
+    function renderWorkspace() {
+      const ch = getActiveChapter(), st = getActiveSubtopic();
+      if (!ch || !st) {
+        document.getElementById('current-subject-badge').textContent = state.activeSubject;
+        document.getElementById('current-subtopic-code').textContent = 'READY';
+        document.getElementById('current-chapter-label').textContent = state.userName ? `${state.userName}'s Studio` : 'Your Studio';
+        document.getElementById('current-subtopic-title').textContent = 'Create a New Session to Generate Your Syllabus & Watch Videos';
+        document.getElementById('chunk-video-count').textContent = '0 picks';
+        document.getElementById('video-picks-list').innerHTML = '<div class="p-4 text-xs text-violet-300 text-center">No demo clutter. Click <strong>New Session</strong> to map a chapter or search live videos!</div>';
+        document.getElementById('yt-player-mount').innerHTML = '<div class="w-full h-full flex flex-col items-center justify-center text-violet-300 text-xs gap-2 p-4 text-center"><i data-lucide="play-circle" class="w-10 h-10 text-lime-300"></i><span>Start a session or search YouTube to begin watching.</span></div>';
+        return;
+      }
+      document.getElementById('current-subject-badge').textContent = ch.subject;
+      document.getElementById('current-subtopic-code').textContent = `CHUNK ${st.code}`;
+      document.getElementById('current-chapter-label').textContent = ch.title;
+      document.getElementById('current-subtopic-title').textContent = st.title;
+
+      const vids = state.chunkMode ? getSubtopicVideos(ch, st) : ch.subtopics.flatMap(s => getSubtopicVideos(ch, s));
+      if (!vids.some(v => v.id === state.activeVideoId) && !state.customVideos[state.activeVideoId]) state.activeVideoId = vids[0]?.id || '';
+      document.getElementById('chunk-video-count').textContent = `${vids.length} picks`;
+      document.getElementById('video-picks-list').innerHTML = vids.map(v => `
+        <button data-vid="${v.id}" class="video-pick-btn v-card-3d w-full text-left p-2.5 rounded-xl border transition flex gap-2.5 ${v.id===state.activeVideoId ? 'bg-violet-500/25 border-lime-400' : 'bg-[#12062a] border-violet-500/25'}">
+          <div class="w-24 h-14 rounded-lg bg-[#090218] overflow-hidden shrink-0 relative border border-violet-500/30">
+            <div class="absolute inset-0 flex items-center justify-center text-lime-300/60"><i data-lucide="play" class="w-5 h-5"></i></div>
+            <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.style.display='none'" class="relative z-10 w-full h-full object-cover" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 mb-0.5"><span class="px-1.5 py-0.2 rounded bg-fuchsia-500/25 text-fuchsia-200 text-[9px] font-bold">${v.angle||'Pick'}</span><span class="px-1.5 py-0.2 rounded bg-lime-400/20 text-lime-300 text-[9px] font-bold">${v.qualityScore||95}% IQ</span></div>
+            <div class="text-xs font-bold text-white line-clamp-2">${v.title}</div>
+            <div class="text-[10px] text-violet-300 truncate">${v.channel}</div>
+          </div>
+        </button>`).join('');
+
+      const av = findVideoById(state.activeVideoId);
+      if (av) {
+        document.getElementById('active-video-title').textContent = av.title;
+        document.getElementById('active-video-meta').innerHTML = `<span class="text-lime-300 font-bold">${av.channel}</span> · <span>IQ ${av.qualityScore||95}/100</span>`;
+        document.getElementById('active-video-why').textContent = av.why || '';
+        document.getElementById('open-yt-external').href = `https://www.youtube.com/watch?v=${av.id}`;
+        initOrLoadPlayer(av.id);
+      }
+      renderDock();
+    }
+
+    function renderDock() {
+      document.querySelectorAll('.dock-btn').forEach(b => {
+        const on = b.dataset.dock === state.activeDock;
+        b.classList.toggle('border-lime-400', on); b.classList.toggle('text-lime-300', on);
+        b.classList.toggle('border-transparent', !on); b.classList.toggle('text-violet-300', !on);
+      });
+      document.querySelectorAll('.dock-panel').forEach(p => p.classList.toggle('hidden', p.id !== `dock-${state.activeDock}`));
+      const av = findVideoById(state.activeVideoId);
+      const lines = av ? (state.customTranscripts[av.id] || av.cues || []) : [];
+      const q = (document.getElementById('transcript-search-input').value || '').toLowerCase();
+      const filtered = q ? lines.filter(l => l.text.toLowerCase().includes(q)) : lines;
+      document.getElementById('transcript-lines').innerHTML = filtered.length
+        ? filtered.map(l => `<div class="flex items-start gap-2 p-2 rounded-xl bg-[#12062a] border border-violet-500/25"><button data-seek="${l.time}" class="seek-cue-btn px-2 py-0.5 rounded bg-lime-400/20 text-lime-300 font-mono text-[11px] font-bold shrink-0">[${l.time}]</button><p class="text-xs text-violet-100">${l.text}</p></div>`).join('')
+        : '<div class="text-xs text-violet-300 text-center py-3">No transcript cues yet.</div>';
+
+      const notes = av ? (state.notesByVideo[av.id] || []) : [];
+      document.getElementById('notes-list').innerHTML = notes.length
+        ? notes.map((n,i)=>`<div class="flex items-center justify-between p-2 rounded-xl bg-[#12062a] border border-violet-500/25 text-xs"><div class="flex gap-2"><button data-seek="${n.time}" class="seek-cue-btn px-2 py-0.5 rounded bg-lime-400/20 text-lime-300 font-mono font-bold">[${n.time}]</button><span>${n.text}</span></div><button data-del-note="${i}" class="del-note-btn text-rose-300"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></div>`).join('')
+        : '<div class="text-xs text-violet-300 text-center py-3">No notes yet.</div>';
+
+      const ch = getActiveChapter(), st = getActiveSubtopic();
+      if (ch && st && st.quiz) {
+        const qk = `${ch.id}:${st.code}`, sel = state.quizAnswers[qk];
+        document.getElementById('quiz-container').innerHTML = `<div class="space-y-2.5"><div class="text-xs font-bold text-white">${st.quiz.question}</div>${st.quiz.options.map((o,i)=>`<button data-quiz-opt="${i}" class="quiz-opt-btn w-full text-left px-3 py-2 rounded-xl border text-xs ${sel!==undefined ? (i===st.quiz.correct ? 'bg-lime-400/20 border-lime-400 text-lime-200' : (i===sel ? 'bg-rose-500/20 border-rose-400' : 'bg-[#12062a] border-violet-500/25')) : 'bg-[#12062a] border-violet-500/30 text-violet-100'}">${o}</button>`).join('')}${sel!==undefined ? `<div class="p-2.5 rounded-xl bg-[#12062a] text-xs text-lime-200">${st.quiz.explanation}</div>`:''}</div>`;
+      }
+    }
+
+    function renderTrophyAndRewards() {
+      const lvl = Math.floor((state.xp || 0) / 250) + 1;
+      const ranks = ['Curious Spark', 'Visual Seeker', 'Concept Alchemist', 'NEET Master'];
+      document.getElementById('trophy-rank-title').textContent = `Level ${lvl} · ${ranks[Math.min(lvl-1, 3)]}`;
+      const prog = (state.xp || 0) % 250;
+      document.getElementById('trophy-xp-label').textContent = `${prog} / 250 XP`;
+      document.getElementById('trophy-xp-bar').style.width = `${Math.round((prog/250)*100)}%`;
+      document.getElementById('streak-days-text').textContent = `${state.streakDays} Day Streak`;
+      document.getElementById('wallet-coins-count').textContent = `${state.coins} Coins`;
+      const cb = document.getElementById('claim-daily-coins-btn');
+      cb.disabled = !!state.dailyClaimed; cb.textContent = state.dailyClaimed ? 'Claimed Today' : 'Claim +50 Coins';
+      document.getElementById('streak-week-row').innerHTML = ['M','T','W','T','F','S','S'].map((d,i)=>`<div class="py-1.5 rounded-lg border ${i<state.streakDays ? 'bg-amber-400/25 border-amber-400 text-amber-200' : 'bg-[#090218] border-violet-500/25 text-violet-400'}">${d}</div>`).join('');
+      const done = Object.keys(state.completedSubtopics).length;
+      const badges = [{n:'First Spark',i:'sparkles',u:done>=1},{n:'Chunk Warrior',i:'layers',u:done>=5},{n:'Coin Collector',i:'coins',u:state.coins>=50},{n:'Fidget Pro',i:'gamepad-2',u:state.fidgetCount>=5}];
+      document.getElementById('trophy-badges-grid').innerHTML = badges.map(b=>`<div class="p-2.5 rounded-xl border text-center space-y-1 ${b.u?'bg-lime-400/15 border-lime-400 text-lime-200':'bg-[#12062a] border-violet-500/25 text-violet-400'}"><i data-lucide="${b.i}" class="w-4 h-4 mx-auto"></i><div class="text-[10px] font-bold">${b.n}</div></div>`).join('');
+      document.getElementById('rewards-store-grid').innerHTML = REWARD_ITEMS.map(r=>`<div class="p-3 rounded-xl bg-[#12062a] border border-violet-500/30 flex flex-col justify-between gap-2"><div><div class="flex justify-between"><i data-lucide="${r.icon}" class="w-4 h-4 text-amber-400"></i><span class="text-[10px] font-bold text-amber-300">${r.cost} Coins</span></div><div class="text-xs font-bold text-white mt-1">${r.name}</div><div class="text-[10px] text-violet-300">${r.desc}</div></div><button data-redeem="${r.id}" class="redeem-btn btn-lime w-full py-1.5 rounded-lg text-[11px]">Redeem</button></div>`).join('');
+      document.getElementById('wallet-activity-list').innerHTML = state.walletLog.length ? state.walletLog.map(l=>`<div class="flex justify-between p-2 rounded-xl bg-[#12062a] border border-violet-500/25 text-xs"><span>${l.label}</span><span class="font-bold ${l.amount>=0?'text-lime-300':'text-rose-300'}">${l.amount>=0?'+':''}${l.amount}</span></div>`).join('') : '<div class="text-xs text-violet-300 text-center py-3">Claim daily coins or complete chunks to earn!</div>';
+    }
+
+    function renderIntegrations() {
+      document.getElementById('yt-api-key-input').value = state.apiKey || '';
+      document.getElementById('yt-api-status-pill').textContent = state.apiKey ? 'BYOK Active' : 'Not Configured';
+      document.getElementById('ai-provider-select').value = state.aiProvider || 'local';
+      document.getElementById('ai-api-key-input').value = state.aiApiKey || '';
+      const defs = AI_PROVIDER_DEFAULTS[state.aiProvider || 'local'] || AI_PROVIDER_DEFAULTS.custom;
+      document.getElementById('ai-base-url-input').value = state.aiBaseUrl || defs.baseUrl;
+      document.getElementById('ai-model-input').value = state.aiModel || defs.model;
+      document.getElementById('ai-api-status-pill').textContent = state.aiProvider === 'local' ? 'Local Smart Mode' : `${state.aiProvider.toUpperCase()} BYOK`;
+      document.getElementById('integration-matrix').innerHTML = INTEGRATION_PILLARS.map(p=>`<div class="p-3 rounded-xl bg-[#12062a] border border-violet-500/30 space-y-1"><div class="flex justify-between"><span class="font-bold text-lime-300">${p.name} · <span class="text-white">${p.tech}</span></span><span class="text-[10px] font-bold text-lime-300">${p.status}</span></div><p class="text-[11px] text-violet-300">${p.desc}</p></div>`).join('');
+    }
+
+    function renderRoadmap() {
+      const nodes = [
+        ...state.customChapters.map(ch => {
+          const d = ch.subtopics.filter(st => state.completedSubtopics[`${ch.id}:${st.code}`]).length;
+          return { id: ch.id, isSession: true, subject: ch.subject, title: ch.title, status: d===ch.subtopics.length&&ch.subtopics.length?'Completed':(d>0?'In Progress':'Planned'), summary: `${d} / ${ch.subtopics.length} chunks` };
+        }),
+        ...state.roadmapMilestones
+      ];
+      const f = state.roadmapFilter === 'all' ? nodes : nodes.filter(n => n.status === state.roadmapFilter);
+      document.getElementById('roadmap-grid').innerHTML = f.length ? f.map(r=>`<div class="bg-[#12062a] border border-violet-500/30 rounded-2xl p-4 space-y-2"><div class="flex justify-between"><span class="px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-200 text-[10px] font-bold">${r.subject}</span><span class="text-[10px] font-bold text-lime-300">${r.status}</span></div><h3 class="text-sm font-bold text-white">${r.title}</h3><p class="text-xs text-violet-300">${r.summary}</p>${!r.isSession?`<div class="flex gap-1.5"><button data-rm-toggle="${r.id}" class="rm-toggle-btn px-2 py-1 rounded bg-[#1b0c3a] text-[10px] font-bold text-lime-300">Cycle Status</button><button data-rm-del="${r.id}" class="rm-del-btn px-2 py-1 rounded bg-rose-500/20 text-[10px] font-bold text-rose-300">Remove</button></div>`:''}</div>`).join('') : '<div class="col-span-full text-center py-8 text-xs text-violet-300">No milestones yet. Create a session or add a milestone above!</div>';
+    }
+
+    function renderAIChat() {
+      document.getElementById('ai-sidekick-panel').classList.toggle('hidden', !state.aiOpen);
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML = state.aiMessages.map(m=>`<div class="p-2.5 rounded-xl text-xs ${m.role==='user'?'bg-lime-400/20 border border-lime-400/40 text-lime-100 ml-6':'bg-[#12062a] border border-violet-500/30 text-violet-100 mr-4'}"><div class="text-[10px] font-bold mb-0.5 ${m.role==='user'?'text-lime-300':'text-fuchsia-300'}">${m.role==='user'?'You':'Nova AI'}</div><div>${m.text}</div></div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function callConfiguredAI(sys, usr) {
+      const prov = state.aiProvider || 'local', key = state.aiApiKey || '';
+      if (prov === 'local' || !key) return null;
+      const defs = AI_PROVIDER_DEFAULTS[prov] || AI_PROVIDER_DEFAULTS.custom;
+      const base = (state.aiBaseUrl || defs.baseUrl).replace(/\/+$/, ''), model = state.aiModel || defs.model;
+      if (prov === 'gemini') {
+        const res = await fetch(`${base}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts:[{text:`${sys}\n\n${usr}`}]}]}) });
+        const d = await res.json(); if (d.error) throw new Error(d.error.message); return d?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      }
+      if (prov === 'anthropic') {
+        const res = await fetch(`${base}/messages`, { method:'POST', headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}, body:JSON.stringify({model, max_tokens:1024, system:sys, messages:[{role:'user',content:usr}]}) });
+        const d = await res.json(); if (d.error) throw new Error(d.error.message); return d?.content?.[0]?.text || '';
+      }
+      const res = await fetch(`${base}/chat/completions`, { method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${key}`}, body:JSON.stringify({model, messages:[{role:'system',content:sys},{role:'user',content:usr}]}) });
+      const d = await res.json(); if (d.error) throw new Error(d.error.message || 'API error'); return d?.choices?.[0]?.message?.content || '';
+    }
+
+    function buildExhaustiveSyllabus(name, subject, mode, hint) {
+      const clean = name.trim();
+      const mk = (code, title, q) => ({
+        code, title,
+        videos: [{ id: subject==='Physics'?'bHIhgxav9LY':(subject==='Chemistry'?'W2Xb2GFK2yc':'CMiPYHNNg28'), title: `${clean}: ${title}`, channel: 'Ready to Auto-Fetch', duration: 'Search', qualityScore: 95, angle: 'Concept', why: `Use Search & Fetch or Auto-Fetch for "${q}".`, cues: [{ time:'00:00', text: title }] }],
+        quiz: { question: `Core takeaway for ${title}?`, options: ['Underlying physical/molecular mechanism', 'Unrelated coincidence', 'None'], correct: 0, explanation: `Focus on the mechanism behind ${title} in ${clean}.` }
+      });
+      const sts = mode === 'single'
+        ? [mk('1.1', `${clean} — Core Mechanism`, clean), mk('1.2', `${clean} — Graphs & Edge Cases`, clean), mk('1.3', `${clean} — Experiments`, clean)]
+        : [mk('1.1', `Origins & Foundations of ${clean}`, clean), mk('1.2', `Fundamental Laws & Definitions in ${clean}`, clean), mk('1.3', `Microscopic Mechanism of ${clean}`, clean), mk('2.1', `Derivations, Graphs & Special Cases`, clean), mk('2.2', `Exceptions & Subtle NCERT Details`, clean), mk('2.3', `Experimental Verification`, clean)];
+      let si = 0;
+      if (mode === 'resume' && hint) { const idx = sts.findIndex(x=>x.code.includes(hint)||x.title.toLowerCase().includes(hint.toLowerCase())); si = idx>=0?idx:2; }
+      return { id: 'sess-' + Date.now(), subject, title: clean, mode, startIndex: si, subtopics: sts, isCustomSession: true };
+    }
+
+    async function smartSearchVideos(q) {
+      if (state.apiKey) {
+        try {
+          const r = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&relevanceLanguage=en&q=${encodeURIComponent(q + ' science animation')}&key=${encodeURIComponent(state.apiKey)}`);
+          const d = await r.json();
+          if (d.items?.length) return d.items.map(it=>({ id:it.id.videoId, title:it.snippet.title, channel:it.snippet.channelTitle, qualityScore:scoreInfotainmentVideo(it.snippet.title,it.snippet.channelTitle), angle:'YouTube API', why:it.snippet.description, cues:[{time:'00:00',text:it.snippet.title}] }));
+        } catch (_) {}
+      }
+      for (const host of ['https://pipedapi.kavin.rocks', 'https://pipedapi.adminforge.de']) {
+        try {
+          const r = await fetch(`${host}/search?q=${encodeURIComponent(q + ' science animation')}&filter=videos`);
+          if (!r.ok) continue;
+          const d = await r.json();
+          if (d.items?.length) return d.items.slice(0, 6).map(it=>({ id:extractYouTubeId(it.url), title:it.title, channel:it.uploaderName||'Creator', qualityScore:scoreInfotainmentVideo(it.title,it.uploaderName), angle:'Piped HTTPS', why:it.shortDescription||'Piped search', cues:[{time:'00:00',text:it.title}] })).filter(v=>v.id);
+        } catch (_) {}
+      }
+      return [];
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+      if (!state.onboardingCompleted) {
+        document.getElementById('onboarding-screen').classList.remove('hidden');
+        document.getElementById('onboarding-screen').classList.add('flex');
+      }
+
+      document.getElementById('main-nav').addEventListener('click', e => {
+        const b = e.target.closest('.nav-btn'); if (!b) return;
+        playSound('click'); state.activeView = b.dataset.view; renderAll();
+      });
+      document.getElementById('toggle-sound-btn').addEventListener('click', () => { state.soundEnabled = !state.soundEnabled; saveState(); renderAll(); if (state.soundEnabled) playSound('chime'); });
+      document.getElementById('toggle-customize-btn').addEventListener('click', () => { document.getElementById('customize-modal').classList.remove('hidden'); document.getElementById('customize-modal').classList.add('flex'); });
+      ['close-customize-btn','done-customize-btn'].forEach(id => document.getElementById(id).addEventListener('click', () => { document.getElementById('customize-modal').classList.add('hidden'); document.getElementById('customize-modal').classList.remove('flex'); }));
+      document.getElementById('opt-adhd-font').addEventListener('change', e => { state.adhdFont = e.target.checked; saveState(); renderAll(); });
+      document.getElementById('opt-adhd-focus').addEventListener('change', e => { state.adhdFocus = e.target.checked; saveState(); renderAll(); });
+      document.getElementById('opt-reduced-motion').addEventListener('change', e => { state.reducedMotion = e.target.checked; saveState(); renderAll(); });
+      document.querySelectorAll('.widget-toggle').forEach(cb => cb.addEventListener('change', () => { state.widgets[cb.dataset.widget] = cb.checked; saveState(); renderWidgets(); if (window.lucide) window.lucide.createIcons(); }));
+
+      // Sidebar & Workspace Controls
+      document.getElementById('subject-pills').addEventListener('click', e => { const b = e.target.closest('.subj-btn'); if (!b) return; state.activeSubject = b.dataset.subject; renderAll(); });
+      document.getElementById('chapter-select').addEventListener('change', e => { state.activeChapterId = e.target.value; state.activeSubtopicIndex = 0; renderAll(); });
+      document.getElementById('toggle-chunk-mode-btn').addEventListener('click', () => { state.chunkMode = !state.chunkMode; renderAll(); });
+      document.getElementById('subtopic-list').addEventListener('click', e => { const b = e.target.closest('.subtopic-item'); if (!b) return; state.activeSubtopicIndex = parseInt(b.dataset.stIdx,10); playSound('pop'); renderAll(); });
+      document.getElementById('continue-subtopic-btn').addEventListener('click', () => {
+        const ch = getActiveChapter(), st = getActiveSubtopic(); if (!ch || !st) return;
+        const k = `${ch.id}:${st.code}`;
+        if (!state.completedSubtopics[k]) { state.completedSubtopics[k] = true; state.xp += 25; addCoinsAndLog(15, `Completed ${st.code}`); }
+        if (state.activeSubtopicIndex + 1 < ch.subtopics.length) state.activeSubtopicIndex += 1;
+        saveState(); playSound('chime'); renderAll();
+      });
+      document.getElementById('mark-complete-btn').addEventListener('click', () => {
+        const ch = getActiveChapter(), st = getActiveSubtopic(); if (!ch || !st) return;
+        const k = `${ch.id}:${st.code}`;
+        if (!state.completedSubtopics[k]) { state.completedSubtopics[k] = true; state.xp += 25; addCoinsAndLog(15, `Learned ${st.code}`); }
+        else delete state.completedSubtopics[k];
+        saveState(); playSound('chime'); renderAll();
+      });
+      document.getElementById('video-picks-list').addEventListener('click', e => { const b = e.target.closest('.video-pick-btn'); if (!b) return; state.activeVideoId = b.dataset.vid; playSound('pop'); renderWorkspace(); if (window.lucide) window.lucide.createIcons(); });
+      document.querySelectorAll('.speed-btn').forEach(b => b.addEventListener('click', () => {
+        currentPlaybackSpeed = parseFloat(b.dataset.speed);
+        document.querySelectorAll('.speed-btn').forEach(x => x.className = `speed-btn px-2 py-1 rounded-lg text-[11px] font-bold ${x===b?'bg-lime-400 text-slate-950':'bg-[#1b0c3a] text-violet-200'}`);
+        if (ytPlayer && typeof ytPlayer.setPlaybackRate==='function') ytPlayer.setPlaybackRate(currentPlaybackSpeed);
+      }));
+
+      // Dock, Transcript, Notes, Quiz, Exports
+      document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => { state.activeDock = b.dataset.dock; renderDock(); if (window.lucide) window.lucide.createIcons(); }));
+      document.getElementById('transcript-search-input').addEventListener('input', renderDock);
+      document.getElementById('dock-transcript').addEventListener('click', e => { const b = e.target.closest('.seek-cue-btn'); if (b) seekPlayerTo(b.dataset.seek); });
+      document.getElementById('dock-notes').addEventListener('click', e => {
+        const sb = e.target.closest('.seek-cue-btn'); if (sb) { seekPlayerTo(sb.dataset.seek); return; }
+        const db = e.target.closest('.del-note-btn'); if (db && state.activeVideoId) { state.notesByVideo[state.activeVideoId].splice(parseInt(db.dataset.delNote,10),1); saveState(); renderDock(); }
+      });
+      document.getElementById('toggle-transcript-import-btn').addEventListener('click', () => document.getElementById('transcript-import-box').classList.toggle('hidden'));
+      document.getElementById('cancel-transcript-import-btn').addEventListener('click', () => document.getElementById('transcript-import-box').classList.add('hidden'));
+      document.getElementById('save-transcript-import-btn').addEventListener('click', () => {
+        if (!state.activeVideoId) return;
+        const lines = document.getElementById('transcript-paste-area').value.trim().split('\n').map(l => { const m = l.match(/\[?(\d{1,2}:\d{2}(?::\d{2})?)\]?\s*(.*)/); return m ? { time:m[1], text:m[2]||l } : { time:'00:00', text:l }; });
+        state.customTranscripts[state.activeVideoId] = lines; saveState(); document.getElementById('transcript-import-box').classList.add('hidden'); renderDock();
+      });
+      document.getElementById('grab-time-btn').addEventListener('click', () => { if (ytPlayer && typeof ytPlayer.getCurrentTime==='function') document.getElementById('note-timestamp-input').value = formatSeconds(ytPlayer.getCurrentTime()); });
+      document.getElementById('add-note-btn').addEventListener('click', () => {
+        const txt = document.getElementById('note-text-input').value.trim(); if (!txt || !state.activeVideoId) return;
+        if (!state.notesByVideo[state.activeVideoId]) state.notesByVideo[state.activeVideoId] = [];
+        state.notesByVideo[state.activeVideoId].push({ time: document.getElementById('note-timestamp-input').value||'00:00', text: txt });
+        state.xp += 10; addCoinsAndLog(5, 'Saved Timestamp Note'); document.getElementById('note-text-input').value = ''; saveState(); renderAll();
+      });
+      document.getElementById('quiz-container').addEventListener('click', e => {
+        const b = e.target.closest('.quiz-opt-btn'); if (!b) return;
+        const ch = getActiveChapter(), st = getActiveSubtopic(); if (!ch || !st) return;
+        const idx = parseInt(b.dataset.quizOpt,10), qk = `${ch.id}:${st.code}`;
+        if (state.quizAnswers[qk] === undefined && idx === st.quiz.correct) { state.xp += 15; addCoinsAndLog(10, `Quiz Passed ${st.code}`); }
+        state.quizAnswers[qk] = idx; saveState(); playSound('chime'); renderAll();
+      });
+      document.getElementById('fetch-wiki-primer-btn').addEventListener('click', async () => {
+        const st = getActiveSubtopic(), topic = st ? st.title.split('—')[0].trim() : 'Science';
+        try { const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic.replace(/\s+/g,'_'))}`); const d = await r.json(); state.aiOpen = true; state.aiMessages.push({ role:'assistant', text:`Wikipedia (${d.title}): ${d.extract||'No summary found.'}` }); renderAIChat(); } catch (_) { showToast('Wikipedia unreachable'); }
+      });
+      document.getElementById('export-obsidian-btn').addEventListener('click', () => {
+        const ch = getActiveChapter(), st = getActiveSubtopic(); if (!ch || !st) return;
+        const md = `# ${ch.title}\n## ${st.code}: ${st.title}\n`;
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md],{type:'text/markdown'})); a.download = `${ch.title}.md`; a.click();
+      });
+      document.getElementById('export-anki-btn').addEventListener('click', () => {
+        const ch = getActiveChapter(); if (!ch) return;
+        const rows = ['Front,Back', ...ch.subtopics.map(st=>`"${st.quiz?.question||st.title}","${st.quiz?.explanation||''}"`)].join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows],{type:'text/csv'})); a.download = `${ch.title}-anki.csv`; a.click();
+      });
+
+      // Widgets (12-Toy Fidget Arcade + Timer)
+      document.getElementById('widgets-strip').addEventListener('click', e => {
+        const sel = e.target.closest('.fidget-toy-sel'); if (sel) { state.activeFidgetToy = sel.dataset.toy; playSound('click'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        const bb = e.target.closest('.fidget-bubble'); if (bb) { const i = parseInt(bb.dataset.bubble,10); state.fidgetBubbles[i]=!state.fidgetBubbles[i]; state.fidgetCount++; playSound('pop'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        if (e.target.closest('#fidget-wheel-btn')) { orbRotation+=540; state.fidgetCount++; playSound('pop'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        const sw = e.target.closest('.fidget-switch'); if (sw) { const i = parseInt(sw.dataset.fswitch,10); state.fidgetSwitches[i]=!state.fidgetSwitches[i]; playSound('click'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        if (e.target.closest('#fidget-dial-btn')) { state.dialAngle+=45; state.fidgetCount++; playSound('click'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        const mk = e.target.closest('.fidget-mkey'); if (mk) { const i = parseInt(mk.dataset.mkey,10); state.mechKeys[i]=!state.mechKeys[i]; playSound('click'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        if (e.target.closest('#fidget-squish-btn')) { state.squishing=!state.squishing; playSound('pop'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        if (e.target.closest('#fidget-coin-btn')) { state.coinSide=Math.random()>0.5?'HEADS':'TAILS'; playSound('chime'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        if (e.target.closest('#fidget-tally-btn')) { state.tallyCount++; playSound('click'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        const bd = e.target.closest('.fidget-bead'); if (bd) { const i = parseInt(bd.dataset.bead,10); state.beadPos[i]=!state.beadPos[i]; playSound('pop'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        if (e.target.closest('#fidget-seesaw-btn')) { state.seesawTilt=-state.seesawTilt; playSound('click'); renderWidgets(); if (window.lucide) window.lucide.createIcons(); return; }
+        if (e.target.closest('#pomo-toggle-btn')) {
+          pomoRunning = !pomoRunning; clearInterval(pomoTimer);
+          if (pomoRunning) pomoTimer = setInterval(() => { if (pomoSeconds>0){ pomoSeconds--; const el=document.getElementById('pomo-display'); if(el) el.textContent=formatSeconds(pomoSeconds); } else { pomoRunning=false; clearInterval(pomoTimer); playSound('chime'); } }, 1000);
+          renderWidgets(); if (window.lucide) window.lucide.createIcons();
+        }
+        if (e.target.closest('#pomo-reset-btn')) { pomoRunning=false; clearInterval(pomoTimer); pomoSeconds=15*60; renderWidgets(); if (window.lucide) window.lucide.createIcons(); }
+      });
+
+      // Rewards & Wallet
+      document.getElementById('claim-daily-coins-btn').addEventListener('click', () => {
+        if (state.dailyClaimed) return;
+        state.dailyClaimed = true; addCoinsAndLog(50, 'Daily Streak Reward'); saveState(); playSound('chime'); renderAll(); showToast('Claimed +50 Coins!');
+      });
+      document.getElementById('rewards-store-grid').addEventListener('click', e => {
+        const b = e.target.closest('.redeem-btn'); if (!b) return;
+        const item = REWARD_ITEMS.find(r=>r.id===b.dataset.redeem); if (!item) return;
+        if (state.coins < item.cost) { showToast(`Need ${item.cost} Coins`); return; }
+        addCoinsAndLog(-item.cost, `Redeemed ${item.name}`); state.xp += 25; saveState(); playSound('chime'); renderAll();
+      });
+
+      // Sessions & Bin
+      const sm = document.getElementById('sessions-modal');
+      document.getElementById('open-sessions-modal-btn').addEventListener('click', () => { sm.classList.remove('hidden'); sm.classList.add('flex'); });
+      document.getElementById('close-sessions-modal-btn').addEventListener('click', () => { sm.classList.add('hidden'); sm.classList.remove('flex'); });
+      const switchSessTab = (t) => {
+        ['create','manage','bin'].forEach(x => document.getElementById(`sess-panel-${x}`).classList.toggle('hidden', x!==t));
+        if (t==='manage') {
+          document.getElementById('saved-sessions-list').innerHTML = state.customChapters.length ? state.customChapters.map(c=>`<div class="p-3 rounded-xl bg-[#12062a] border border-violet-500/30 flex justify-between items-center"><div><div class="text-xs font-bold text-white">${c.title}</div><div class="text-[10px] text-violet-300">${c.subject} · ${c.subtopics.length} chunks</div></div><div class="flex gap-1.5"><button data-open-sess="${c.id}" class="open-sess-btn btn-lime px-2.5 py-1 rounded-lg text-[11px]">Open</button><button data-del-sess="${c.id}" class="del-sess-btn p-1.5 rounded-lg bg-rose-500/20 text-rose-300"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></div>`).join('') : '<div class="text-xs text-violet-300 text-center py-4">No sessions yet.</div>';
+        }
+        if (t==='bin') {
+          document.getElementById('bin-count').textContent = state.deletedSessions.length;
+          document.getElementById('bin-sessions-list').innerHTML = state.deletedSessions.length ? state.deletedSessions.map(c=>`<div class="p-3 rounded-xl bg-[#12062a] border border-violet-500/30 flex justify-between items-center"><div class="text-xs font-bold text-white">${c.title}</div><div class="flex gap-1.5"><button data-rec-sess="${c.id}" class="rec-sess-btn btn-lime px-2.5 py-1 rounded-lg text-[11px]">Recover</button><button data-perm-sess="${c.id}" class="perm-sess-btn px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[11px] font-bold">Delete Forever</button></div></div>`).join('') : '<div class="text-xs text-violet-300 text-center py-4">Bin is empty.</div>';
+        }
+        if (window.lucide) window.lucide.createIcons();
+      };
+      document.getElementById('sess-tab-create').addEventListener('click', () => switchSessTab('create'));
+      document.getElementById('sess-tab-manage').addEventListener('click', () => switchSessTab('manage'));
+      document.getElementById('sess-tab-bin').addEventListener('click', () => switchSessTab('bin'));
+      document.getElementById('new-sess-mode-select').addEventListener('change', e => document.getElementById('new-sess-start-wrap').classList.toggle('hidden', e.target.value!=='resume'));
+      document.getElementById('generate-syllabus-btn').addEventListener('click', () => {
+        const chName = document.getElementById('new-sess-chapter-input').value.trim(); if (!chName) return;
+        pendingGeneratedChapter = buildExhaustiveSyllabus(chName, document.getElementById('new-sess-subject-select').value, document.getElementById('new-sess-mode-select').value, document.getElementById('new-sess-start-input').value);
+        document.getElementById('generated-syllabus-preview').classList.remove('hidden');
+        document.getElementById('gen-preview-title').textContent = `${pendingGeneratedChapter.title} (${pendingGeneratedChapter.subtopics.length} subtopics)`;
+        document.getElementById('gen-subtopics-list').innerHTML = pendingGeneratedChapter.subtopics.map(st=>`<div class="p-2 rounded-lg bg-[#090218] text-xs text-violet-100"><span class="text-lime-300 font-mono font-bold mr-2">${st.code}</span>${st.title}</div>`).join('');
+      });
+      document.getElementById('autofetch-session-vids-btn').addEventListener('click', async () => {
+        if (!pendingGeneratedChapter) return;
+        for (const st of pendingGeneratedChapter.subtopics) { const p = await smartSearchVideos(`${pendingGeneratedChapter.title} ${st.title}`); if (p.length) st.videos = p; }
+        showToast('Auto-fetched live videos!');
+      });
+      document.getElementById('launch-generated-session-btn').addEventListener('click', () => {
+        if (!pendingGeneratedChapter) return;
+        state.customChapters.unshift(pendingGeneratedChapter);
+        state.activeSubject = pendingGeneratedChapter.subject; state.activeChapterId = pendingGeneratedChapter.id; state.activeSubtopicIndex = pendingGeneratedChapter.startIndex || 0;
+        saveState(); sm.classList.add('hidden'); sm.classList.remove('flex'); renderAll();
+      });
+      document.getElementById('saved-sessions-list').addEventListener('click', e => {
+        const ob = e.target.closest('.open-sess-btn'); if (ob) { const c = state.customChapters.find(x=>x.id===ob.dataset.openSess); if(c){ state.activeSubject=c.subject; state.activeChapterId=c.id; state.activeSubtopicIndex=0; sm.classList.add('hidden'); sm.classList.remove('flex'); renderAll(); } return; }
+        const db = e.target.closest('.del-sess-btn'); if (db) { const t = state.customChapters.find(x=>x.id===db.dataset.delSess); if(t){ state.deletedSessions.unshift(t); state.customChapters=state.customChapters.filter(x=>x.id!==t.id); saveState(); switchSessTab('manage'); renderAll(); } }
+      });
+      document.getElementById('bin-sessions-list').addEventListener('click', e => {
+        const rb = e.target.closest('.rec-sess-btn'); if (rb) { const t = state.deletedSessions.find(x=>x.id===rb.dataset.recSess); if(t){ state.customChapters.unshift(t); state.deletedSessions=state.deletedSessions.filter(x=>x.id!==t.id); saveState(); switchSessTab('bin'); renderAll(); } return; }
+        const pb = e.target.closest('.perm-sess-btn'); if (pb) { state.deletedSessions=state.deletedSessions.filter(x=>x.id!==pb.dataset.permSess); saveState(); switchSessTab('bin'); }
+      });
+      document.getElementById('empty-bin-btn').addEventListener('click', () => { state.deletedSessions=[]; saveState(); switchSessTab('bin'); });
+
+      // Search & Pin
+      document.getElementById('run-search-btn').addEventListener('click', async () => {
+        const q = document.getElementById('live-search-input').value.trim(); if (!q) return;
+        document.getElementById('search-status-bar').textContent = 'Searching...';
+        const res = await smartSearchVideos(q);
+        res.forEach(v => state.customVideos[v.id] = v);
+        document.getElementById('search-status-bar').textContent = `Found ${res.length} infotainment picks.`;
+        document.getElementById('search-results-grid').innerHTML = res.map(v=>`<div class="v-card v-card-3d rounded-2xl overflow-hidden flex flex-col justify-between"><div><div class="relative aspect-video bg-[#090218]"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover" /><span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-lime-400 text-slate-950">IQ ${v.qualityScore}</span></div><div class="p-3"><div class="text-xs font-bold text-white line-clamp-2">${v.title}</div><div class="text-[11px] text-lime-300 mt-0.5">${v.channel}</div></div></div><div class="p-3 pt-0 grid grid-cols-2 gap-2"><button data-load-vid="${v.id}" class="load-search-vid-btn btn-lime py-1.5 rounded-xl text-xs">Play</button><button data-pin-vid="${v.id}" class="pin-search-vid-btn py-1.5 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-100 text-xs font-bold">Pin</button></div></div>`).join('');
+      });
+      document.getElementById('search-results-grid').addEventListener('click', e => {
+        const lb = e.target.closest('.load-search-vid-btn'); if (lb) { state.activeVideoId=lb.dataset.loadVid; state.activeView='learn'; renderAll(); return; }
+        const pb = e.target.closest('.pin-search-vid-btn'); if (pb) { const ch=getActiveChapter(), st=getActiveSubtopic(), v=findVideoById(pb.dataset.pinVid); if(ch&&st&&v){ const k=`${ch.id}:${st.code}`; if(!state.subtopicExtraVideos[k]) state.subtopicExtraVideos[k]=[]; state.subtopicExtraVideos[k].push(v); state.activeVideoId=v.id; state.activeView='learn'; saveState(); renderAll(); } }
+      });
+
+      // BYOK & Integrations
+      document.getElementById('ai-provider-select').addEventListener('change', e => { const d = AI_PROVIDER_DEFAULTS[e.target.value]||AI_PROVIDER_DEFAULTS.custom; document.getElementById('ai-base-url-input').value=d.baseUrl; document.getElementById('ai-model-input').value=d.model; });
+      document.getElementById('save-api-key-btn').addEventListener('click', () => { state.apiKey=document.getElementById('yt-api-key-input').value.trim(); saveState(); renderIntegrations(); showToast('YouTube Key Saved'); });
+      document.getElementById('clear-api-key-btn').addEventListener('click', () => { state.apiKey=''; saveState(); renderIntegrations(); });
+      document.getElementById('save-ai-key-btn').addEventListener('click', () => { state.aiProvider=document.getElementById('ai-provider-select').value; state.aiApiKey=document.getElementById('ai-api-key-input').value.trim(); state.aiBaseUrl=document.getElementById('ai-base-url-input').value.trim(); state.aiModel=document.getElementById('ai-model-input').value.trim(); saveState(); renderIntegrations(); showToast('AI Config Saved'); });
+      document.getElementById('clear-ai-key-btn').addEventListener('click', () => { state.aiProvider='local'; state.aiApiKey=''; saveState(); renderIntegrations(); });
+      document.getElementById('test-ai-conn-btn').addEventListener('click', async () => {
+        const el = document.getElementById('ai-test-result');
+        try { const out = await callConfiguredAI('Reply OK','Ping'); el.textContent = out ? `Connected: ${out.slice(0,30)}` : 'Local mode active.'; } catch (err) { el.textContent = `Error: ${err.message}`; }
+      });
+      document.getElementById('test-yt-key-btn').addEventListener('click', async () => {
+        const k = document.getElementById('yt-api-key-input').value.trim(), el = document.getElementById('yt-test-result'); el.classList.remove('hidden');
+        try { const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet&id=bHIhgxav9LY&key=${encodeURIComponent(k)}`); const d = await r.json(); el.textContent = d.error ? d.error.message : 'Connected!'; } catch (err) { el.textContent = err.message; }
+      });
+      document.getElementById('fetch-url-btn').addEventListener('click', () => { const id=extractYouTubeId(document.getElementById('quick-url-input').value); if(id){ state.customVideos[id]={id,title:`Video (${id})`,channel:'YouTube',qualityScore:95,cues:[{time:'00:00',text:'Start'}]}; state.activeVideoId=id; state.activeView='learn'; renderAll(); } });
+      document.getElementById('export-json-btn').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})); a.download='studio-backup.json'; a.click(); });
+      document.getElementById('reset-progress-btn').addEventListener('click', () => { state.completedSubtopics={}; state.xp=0; state.coins=0; saveState(); renderAll(); });
+
+      // Roadmap & URL Modal & Nova AI & Onboarding
+      document.getElementById('roadmap-filters').addEventListener('click', e => { const b=e.target.closest('.rm-filter'); if(b){ state.roadmapFilter=b.dataset.phase; renderRoadmap(); } });
+      document.getElementById('rm-add-btn').addEventListener('click', () => { const t=document.getElementById('rm-new-title').value.trim(); if(!t)return; state.roadmapMilestones.unshift({id:'rm-'+Date.now(),title:t,subject:document.getElementById('rm-new-subject').value,status:'Planned',summary:'Personal milestone'}); document.getElementById('rm-new-title').value=''; saveState(); renderRoadmap(); });
+      document.getElementById('roadmap-grid').addEventListener('click', e => {
+        const tg=e.target.closest('.rm-toggle-btn'); if(tg){ const m=state.roadmapMilestones.find(x=>x.id===tg.dataset.rmToggle); if(m){ const o=['Planned','In Progress','Completed']; m.status=o[(o.indexOf(m.status)+1)%3]; saveState(); renderRoadmap(); } }
+        const dl=e.target.closest('.rm-del-btn'); if(dl){ state.roadmapMilestones=state.roadmapMilestones.filter(x=>x.id!==dl.dataset.rmDel); saveState(); renderRoadmap(); }
+      });
+      const um = document.getElementById('url-modal');
+      document.getElementById('open-url-modal-btn').addEventListener('click', () => { um.classList.remove('hidden'); um.classList.add('flex'); });
+      document.getElementById('add-to-subtopic-btn').addEventListener('click', () => { um.classList.remove('hidden'); um.classList.add('flex'); });
+      ['close-url-modal-btn','cancel-url-modal-btn'].forEach(id => document.getElementById(id).addEventListener('click', () => { um.classList.add('hidden'); um.classList.remove('flex'); }));
+      document.getElementById('confirm-url-modal-btn').addEventListener('click', () => {
+        const id = extractYouTubeId(document.getElementById('modal-url-input').value); um.classList.add('hidden'); um.classList.remove('flex');
+        if (!id) { showToast('Invalid YouTube URL'); return; }
+        const obj = { id, title:`Pinned Video (${id})`, channel:'YouTube', qualityScore:95, cues:[{time:'00:00',text:'Start'}] };
+        state.customVideos[id] = obj;
+        const ch=getActiveChapter(), st=getActiveSubtopic();
+        if (ch&&st) { const k=`${ch.id}:${st.code}`; if(!state.subtopicExtraVideos[k]) state.subtopicExtraVideos[k]=[]; state.subtopicExtraVideos[k].push(obj); }
+        state.activeVideoId = id; saveState(); renderAll();
+      });
+
+      document.getElementById('toggle-ai-panel-btn').addEventListener('click', () => { state.aiOpen=!state.aiOpen; renderAIChat(); });
+      document.getElementById('close-ai-panel-btn').addEventListener('click', () => { state.aiOpen=false; renderAIChat(); });
+      const sendAI = async (txt) => {
+        const q=(txt||'').trim(); if(!q)return;
+        state.aiMessages.push({role:'user',text:q}); state.aiOpen=true; renderAIChat();
+        let rep = ''; try { rep = await callConfiguredAI('You are Nova, a concise science tutor. Zero emojis.', q); } catch (e) { rep = e.message; }
+        state.aiMessages.push({role:'assistant',text: rep || 'Try configuring a BYOK key in Integrations or creating a session first!'});
+        renderAIChat();
+      };
+      document.getElementById('ai-quick-chips').addEventListener('click', e => { const c=e.target.closest('.ai-chip'); if(c) sendAI(c.dataset.prompt); });
+      document.getElementById('ai-send-btn').addEventListener('click', () => { const i=document.getElementById('ai-chat-input'); const v=i.value; i.value=''; sendAI(v); });
+
+      const updOb = () => {
+        document.querySelectorAll('.ob-step').forEach((el,i)=>el.classList.toggle('hidden', i+1!==obStep));
+        document.getElementById('ob-progress-bar').style.width = `${obStep*25}%`;
+        document.getElementById('ob-step-label').textContent = `STEP ${obStep} OF 4`;
+        document.getElementById('ob-prev-btn').disabled = obStep===1;
+        document.getElementById('ob-next-btn').textContent = obStep===4 ? 'Finish Setup & Launch' : 'Next Step';
+      };
+      document.getElementById('open-tutorial-btn').addEventListener('click', () => { obStep=1; updOb(); document.getElementById('close-ob-btn').classList.remove('hidden'); document.getElementById('onboarding-screen').classList.remove('hidden'); document.getElementById('onboarding-screen').classList.add('flex'); });
+      document.getElementById('close-ob-btn').addEventListener('click', () => { document.getElementById('onboarding-screen').classList.add('hidden'); document.getElementById('onboarding-screen').classList.remove('flex'); });
+      document.getElementById('ob-prev-btn').addEventListener('click', () => { if(obStep>1){ obStep--; updOb(); } });
+      document.getElementById('ob-mode-select').addEventListener('change', e => document.getElementById('ob-resume-wrap').classList.toggle('hidden', e.target.value!=='resume'));
+      document.getElementById('ob-next-btn').addEventListener('click', () => {
+        playSound('pop');
+        if (obStep<4) { obStep++; updOb(); return; }
+        state.userName = document.getElementById('ob-name-input').value.trim() || 'Explorer';
+        state.userTrack = document.getElementById('ob-track-select').value;
+        state.activeSubject = document.getElementById('ob-subject-select').value;
+        state.adhdFont = document.getElementById('ob-adhd-font').checked;
+        state.soundEnabled = document.getElementById('ob-sound').checked;
+        const w = document.getElementById('ob-widgets').checked; state.widgets.fidget=w; state.widgets.pomodoro=w;
+        const yk = document.getElementById('ob-yt-key').value.trim(); if (yk) state.apiKey=yk;
+        state.aiProvider = document.getElementById('ob-ai-provider').value;
+        const ak = document.getElementById('ob-ai-key').value.trim(); if (ak) state.aiApiKey=ak;
+        state.onboardingCompleted = true;
+        const chN = document.getElementById('ob-chapter-input').value.trim();
+        if (chN) {
+          const nc = buildExhaustiveSyllabus(chN, state.activeSubject, document.getElementById('ob-mode-select').value, document.getElementById('ob-resume-input').value);
+          state.customChapters.unshift(nc); state.activeChapterId=nc.id; state.activeSubtopicIndex=nc.startIndex||0;
+        }
+        saveState();
+        document.getElementById('onboarding-screen').classList.add('hidden'); document.getElementById('onboarding-screen').classList.remove('flex');
+        playSound('chime'); renderAll(); showToast(`Welcome, ${state.userName}!`);
+      });
+    });
+
+    // =========================================================================
+    // CURATED ACCENT COLORS, TEXTURES & THIINGS-STYLE 3D ICON ENHANCER
+    // =========================================================================
+    const ACCENT_PRESETS = {
+      lime: { a1: '#d9ff3f', a2: '#bef264', soft: 'rgba(217,255,63,0.18)', border: 'rgba(217,255,63,0.55)', ink: '#090314' },
+      cyan: { a1: '#22d3ee', a2: '#67e8f9', soft: 'rgba(34,211,238,0.18)', border: 'rgba(34,211,238,0.55)', ink: '#04141d' },
+      magenta: { a1: '#f472b6', a2: '#e879f9', soft: 'rgba(244,114,182,0.18)', border: 'rgba(244,114,182,0.55)', ink: '#1d0414' },
+      amber: { a1: '#fbbf24', a2: '#fde047', soft: 'rgba(251,191,36,0.18)', border: 'rgba(251,191,36,0.55)', ink: '#1c1002' },
+      mint: { a1: '#34d399', a2: '#6ee7b7', soft: 'rgba(52,211,153,0.18)', border: 'rgba(52,211,153,0.55)', ink: '#031a12' },
+      coral: { a1: '#fb7185', a2: '#fda4af', soft: 'rgba(251,113,133,0.18)', border: 'rgba(251,113,133,0.55)', ink: '#1f050a' }
+    };
+
+    state.accent = state.accent || 'lime';
+    state.texture = state.texture || 'smooth';
+
+    function applyAccentAndTexture() {
+      const p = ACCENT_PRESETS[state.accent] || ACCENT_PRESETS.lime;
+      const r = document.documentElement.style;
+      r.setProperty('--accent', p.a1);
+      r.setProperty('--accent-2', p.a2);
+      r.setProperty('--accent-soft', p.soft);
+      r.setProperty('--accent-border', p.border);
+      r.setProperty('--accent-ink', p.ink);
+
+      document.body.classList.remove('tex-smooth', 'tex-halftone', 'tex-matte-grain', 'tex-carbon-grid', 'tex-paper-weave');
+      document.body.classList.add(`tex-${state.texture || 'smooth'}`);
+
+      document.querySelectorAll('.accent-swatch').forEach(b => {
+        b.classList.toggle('border-white', b.dataset.accent === state.accent);
+        b.classList.toggle('border-transparent', b.dataset.accent !== state.accent);
+      });
+      document.querySelectorAll('.tex-opt').forEach(b => {
+        const on = b.dataset.tex === state.texture;
+        b.classList.toggle('border-lime-400', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('border-violet-500/30', !on);
+      });
+    }
+
+    const origRenderAllT = renderAll;
+    renderAll = function() {
+      origRenderAllT();
+      applyAccentAndTexture();
+      // Give key Lucide icons a subtle 3D Thiings clay depth shadow
+      document.querySelectorAll('svg.lucide').forEach(svg => {
+        svg.style.filter = 'drop-shadow(0 2px 3px rgba(0,0,0,0.45))';
+      });
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyAccentAndTexture();
+      document.getElementById('accent-picker').addEventListener('click', (e) => {
+        const b = e.target.closest('.accent-swatch');
+        if (!b) return;
+        state.accent = b.dataset.accent;
+        saveState(); applyAccentAndTexture(); playSound('pop');
+        showToast(`Accent: ${state.accent}`);
+      });
+      document.getElementById('texture-picker').addEventListener('click', (e) => {
+        const b = e.target.closest('.tex-opt');
+        if (!b) return;
+        state.texture = b.dataset.tex;
+        saveState(); applyAccentAndTexture(); playSound('click');
+        showToast(`Texture: ${state.texture}`);
+      });
+    });
+
+
+    // =========================================================================
+    // FULL THIINGS.CO-STYLE 3D GLOSSY OBJECT ICON ENGINE (100% COVERAGE)
+    // =========================================================================
+    const THIINGS_SVG_MAP = {
+      'play-circle': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="url(#tp)"/><path d="M13 10.5l9 5.5-9 5.5z" fill="#064e3b"/></svg>`,
+      'play': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tpl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs><rect x="4" y="4" width="24" height="24" rx="8" fill="url(#tpl)"/><path d="M13 10.5l9 5.5-9 5.5z" fill="#431407"/></svg>`,
+      'search': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="ts" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><circle cx="14" cy="14" r="9" fill="url(#ts)"/><circle cx="14" cy="14" r="5" fill="#e0f2fe"/><path d="M20.5 20.5l6.5 6.5" stroke="#fde047" stroke-width="4" stroke-linecap="round"/></svg>`,
+      'trophy': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><path d="M8 6h16v7a8 8 0 0 1-16 0V6z" fill="url(#tt)"/><rect x="13" y="20" width="6" height="5" fill="#d97706"/><rect x="9" y="25" width="14" height="3" rx="1.5" fill="#fbbf24"/></svg>`,
+      'key-round': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#eab308"/></linearGradient></defs><circle cx="11" cy="16" r="7" fill="url(#tk)"/><circle cx="10" cy="16" r="2.5" fill="#422006"/><path d="M17 16h11v4h-3v-2h-3v2h-5z" fill="url(#tk)"/></svg>`,
+      'map': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3V8z" fill="url(#tm)"/><circle cx="16" cy="14" r="3.5" fill="#fef08a"/></svg>`,
+      'coins': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><circle cx="18" cy="18" r="9" fill="#b45309"/><circle cx="14" cy="14" r="9" fill="url(#tc)"/><circle cx="14" cy="14" r="5" fill="#fef9c3" opacity="0.5"/></svg>`,
+      'zap': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tz" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ecfccb"/><stop offset="100%" stop-color="#a3e635"/></linearGradient></defs><path d="M17 3L6 18h8l-1 11 13-15h-8z" fill="url(#tz)"/></svg>`,
+      'flame': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#e11d48"/></linearGradient></defs><path d="M16 3c3 6 9 8 9 15a9 9 0 1 1-18 0c0-4 2-7 4-9 0 3 2 4 3 4 0-4 2-7 2-10z" fill="url(#tf)"/></svg>`,
+      'atom': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="ta" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(30 16 16)" fill="none" stroke="url(#ta)" stroke-width="2.5"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(-30 16 16)" fill="none" stroke="#c084fc" stroke-width="2.5"/><circle cx="16" cy="16" r="4" fill="#fde047"/></svg>`,
+      'flask-conical': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tfl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#9333ea"/></linearGradient></defs><path d="M12 4h8v5l7 15a3 3 0 0 1-2.7 4H7.7A3 3 0 0 1 5 24l7-15V4z" fill="url(#tfl)"/><circle cx="15" cy="21" r="2" fill="#fde047"/><circle cx="19" cy="23" r="1.5" fill="#a7f3d0"/></svg>`,
+      'dna': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="td" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs><path d="M9 4c0 8 14 8 14 16s-14 8-14 8" fill="none" stroke="url(#td)" stroke-width="3" stroke-linecap="round"/><path d="M23 4c0 8-14 8-14 16s14 8 14 8" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/></svg>`,
+      'bot': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e879f9"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect x="5" y="8" width="22" height="18" rx="6" fill="url(#tb)"/><circle cx="12" cy="17" r="2.5" fill="#fef08a"/><circle cx="20" cy="17" r="2.5" fill="#fef08a"/><rect x="14" y="3" width="4" height="5" rx="2" fill="#a7f3d0"/></svg>`,
+      'gamepad-2': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect x="3" y="9" width="26" height="14" rx="7" fill="url(#tgm)"/><circle cx="10" cy="16" r="2.5" fill="#fde047"/><circle cx="21" cy="14" r="1.8" fill="#f472b6"/><circle cx="23.5" cy="17.5" r="1.8" fill="#4ade80"/></svg>`,
+      'sparkles': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tsp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><path d="M16 3l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="url(#tsp)"/></svg>`,
+      'gift': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#e11d48"/></linearGradient></defs><rect x="5" y="12" width="22" height="16" rx="4" fill="url(#tgf)"/><rect x="4" y="9" width="24" height="5" rx="2" fill="#fda4af"/><rect x="14" y="9" width="4" height="19" fill="#fde047"/></svg>`,
+      'award': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="taw" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><circle cx="16" cy="13" r="9" fill="url(#taw)"/><circle cx="16" cy="13" r="4.5" fill="#fde047"/><path d="M11 21l-2 8 7-3 7 3-2-8" fill="#a855f7"/></svg>`,
+      'timer': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tti" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs><circle cx="16" cy="17" r="11" fill="url(#tti)"/><circle cx="16" cy="17" r="7.5" fill="#fffbeb"/><path d="M16 12v5l3.5 2" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      'folder-plus': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tfp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#eab308"/></linearGradient></defs><path d="M4 8a3 3 0 0 1 3-3h6l3 3h9a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8z" fill="url(#tfp)"/><path d="M16 14v8M12 18h8" stroke="#422006" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      'layers': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tly" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs><path d="M16 4l12 6-12 6-12-6z" fill="url(#tly)"/><path d="M4 16l12 6 12-6" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round"/><path d="M4 22l12 6 12-6" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      'book-open': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tbo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f9a8d4"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs><path d="M4 7c5 0 9 1.5 12 4 3-2.5 7-4 12-4v17c-5 0-9 1.5-12 4-3-2.5-7-4-12-4V7z" fill="url(#tbo)"/></svg>`,
+      'file-text': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tft" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect x="6" y="4" width="20" height="24" rx="4" fill="url(#tft)"/><path d="M10 12h12M10 17h12M10 22h8" stroke="#0c4a6e" stroke-width="2" stroke-linecap="round"/></svg>`,
+      'notebook-pen': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tnp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect x="6" y="4" width="20" height="24" rx="4" fill="url(#tnp)"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#78350f" stroke-width="2" stroke-linecap="round"/></svg>`,
+      'brain-circuit': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tbc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs><circle cx="16" cy="16" r="12" fill="url(#tbc)"/><circle cx="12" cy="13" r="2.2" fill="#fef08a"/><circle cx="20" cy="13" r="2.2" fill="#fef08a"/><circle cx="16" cy="20" r="2.2" fill="#a7f3d0"/></svg>`,
+      'sliders-horizontal': `<svg viewBox="0 0 32 32" class="w-4 h-4"><rect x="4" y="8" width="24" height="4" rx="2" fill="#a78bfa"/><circle cx="12" cy="10" r="4" fill="#d9ff3f"/><rect x="4" y="20" width="24" height="4" rx="2" fill="#a78bfa"/><circle cx="21" cy="22" r="4" fill="#f472b6"/></svg>`,
+      'volume-2': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs><path d="M5 12h6l7-6v20l-7-6H5z" fill="url(#tv2)"/><path d="M22 11a7 7 0 0 1 0 10M25 8a11 11 0 0 1 0 16" fill="none" stroke="#d9ff3f" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      'volume-x': `<svg viewBox="0 0 32 32" class="w-4 h-4"><path d="M5 12h6l7-6v20l-7-6H5z" fill="#94a3b8"/><path d="M22 12l6 8M28 12l-6 8" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      'graduation-cap': `<svg viewBox="0 0 32 32" class="w-4 h-4"><defs><linearGradient id="tgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs><path d="M16 5L3 12l13 7 13-7-13-7z" fill="url(#tgc)"/><path d="M8 15v7c0 2 3.5 4 8 4s8-2 8-4v-7" fill="#a855f7"/></svg>`,
+      'check-circle-2': `<svg viewBox="0 0 32 32" class="w-4 h-4"><circle cx="16" cy="16" r="12" fill="#4ade80"/><path d="M10.5 16.5l3.5 3.5 7.5-7.5" fill="none" stroke="#052e16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      'check': `<svg viewBox="0 0 32 32" class="w-3.5 h-3.5"><circle cx="16" cy="16" r="12" fill="#4ade80"/><path d="M10.5 16.5l3.5 3.5 7.5-7.5" fill="none" stroke="#052e16" stroke-width="3" stroke-linecap="round"/></svg>`,
+      'arrow-right': `<svg viewBox="0 0 32 32" class="w-4 h-4"><circle cx="16" cy="16" r="12" fill="#c084fc"/><path d="M11 16h10M17 11l5 5-5 5" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      'plus': `<svg viewBox="0 0 32 32" class="w-3.5 h-3.5"><circle cx="16" cy="16" r="12" fill="#38bdf8"/><path d="M16 10v12M10 16h12" stroke="#082f49" stroke-width="3" stroke-linecap="round"/></svg>`,
+      'trash-2': `<svg viewBox="0 0 32 32" class="w-3.5 h-3.5"><rect x="8" y="9" width="16" height="18" rx="3" fill="#fb7185"/><rect x="6" y="6" width="20" height="4" rx="2" fill="#fda4af"/></svg>`,
+      'send': `<svg viewBox="0 0 32 32" class="w-3.5 h-3.5"><path d="M4 16L27 5l-6 22-5-7-12-4z" fill="#38bdf8"/></svg>`,
+      'x': `<svg viewBox="0 0 32 32" class="w-3.5 h-3.5"><circle cx="16" cy="16" r="11" fill="#4c1d95"/><path d="M12 12l8 8M20 12l-8 8" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/></svg>`
+    };
+
+    function replaceAllIconsWithThiings() {
+      document.querySelectorAll('i[data-lucide]').forEach(el => {
+        const name = el.getAttribute('data-lucide');
+        const svg = THIINGS_SVG_MAP[name];
+        if (svg) {
+          const span = document.createElement('span');
+          span.className = 'thiings-3d';
+          span.innerHTML = svg;
+          el.replaceWith(span);
+        }
+      });
+    }
+
+    const prevRenderAllThiings = renderAll;
+    renderAll = function() {
+      prevRenderAllThiings();
+      replaceAllIconsWithThiings();
+    };
+    const prevRenderWidgetsThiings = renderWidgets;
+    renderWidgets = function() {
+      prevRenderWidgetsThiings();
+      replaceAllIconsWithThiings();
+    };
+    const prevRenderWorkspaceThiings = renderWorkspace;
+    renderWorkspace = function() {
+      prevRenderWorkspaceThiings();
+      replaceAllIconsWithThiings();
+    };
+    const prevRenderDockThiings = renderDock;
+    renderDock = function() {
+      prevRenderDockThiings();
+      replaceAllIconsWithThiings();
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(replaceAllIconsWithThiings, 20);
+    });
+
+  </script>
+</body>
+</html>
