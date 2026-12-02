@@ -6,6 +6,11 @@
   <title>NCERT × NEET Neon Arcade Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -182,6 +187,34 @@
     body.reduced-motion .v-card-3d:hover,
     body.reduced-motion button:not(.no-25d):hover,
     body.reduced-motion button:not(.no-25d):active { transform: none !important; animation: none !important; }
+    /* Floating Animated Nova AI Pop-Out Window */
+    #ai-sidekick-panel {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 55;
+      width: min(92vw, 430px);
+      max-height: 78vh;
+      transform-origin: bottom right;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    #ai-sidekick-panel.ai-expanded {
+      width: min(94vw, 680px);
+      max-height: 86vh;
+    }
+    #ai-sidekick-panel.ai-closed {
+      opacity: 0;
+      transform: translateY(18px) scale(0.92);
+      pointer-events: none;
+    }
+    .nova-md p { margin-bottom: 0.45rem; }
+    .nova-md ul, .nova-md ol { margin-left: 1.15rem; margin-bottom: 0.45rem; list-style: disc; }
+    .nova-md ol { list-style: decimal; }
+    .nova-md code { background: rgba(217, 255, 63, 0.14); color: #d9ff3f; padding: 1px 4px; border-radius: 4px; font-size: 0.72rem; }
+    .nova-md pre { background: #090218; padding: 0.5rem; border-radius: 8px; overflow-x: auto; margin: 0.4rem 0; }
+    .nova-md strong { color: #d9ff3f; }
+    .nova-md h1, .nova-md h2, .nova-md h3 { font-weight: 800; color: #ffffff; margin: 0.4rem 0 0.25rem; }
+
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -351,7 +384,9 @@
                     <button data-speed="1" class="speed-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-lime-400 text-slate-950">1x</button>
                     <button data-speed="1.25" class="speed-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-[#1b0c3a] text-violet-200">1.25x</button>
                     <button data-speed="1.5" class="speed-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-[#1b0c3a] text-violet-200">1.5x</button>
-                    <a id="open-yt-external" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="ml-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-[#1b0c3a] text-violet-200 flex items-center gap-1">
+                    <select id="player-quality-select" class="hidden bg-[#1b0c3a] border border-violet-500/40 rounded-lg px-2 py-1 text-[11px] font-bold text-lime-300" title="Stream Quality"></select>
+                    <button id="switch-player-mode-btn"  class="px-2 py-1 rounded-lg text-[11px] font-bold bg-fuchsia-500/25 border border-fuchsia-400/50 text-fuchsia-200" title="Switch between YouTube Embed, No-Cookie, or Piped Direct Stream if Error 153 occurs">Mode: No-Cookie</button>
+                    <a id="open-yt-external" href="https://www.youtube.com"  target="_blank" rel="noopener noreferrer" class="ml-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-[#1b0c3a] text-violet-200 flex items-center gap-1">
                       <i data-lucide="external-link" class="w-3 h-3"></i><span>YouTube</span>
                     </a>
                   </div>
@@ -527,6 +562,16 @@
                 <button id="clear-api-key-btn" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs">Clear</button>
               </div>
               <div id="yt-test-result" class="text-[11px] text-violet-300 hidden"></div>
+              <details class="bg-[#090218]/80 border border-violet-500/25 rounded-xl p-2.5 text-[11px] text-violet-200">
+                <summary class="cursor-pointer font-bold text-lime-300">Step-by-Step Guide: How to Get &amp; Import a Free YouTube Data API v3 Key</summary>
+                <ol class="list-decimal ml-4 mt-2 space-y-1 text-violet-300">
+                  <li>Open <strong>Google Cloud Console</strong> (console.cloud.google.com) and sign in.</li>
+                  <li>Click the project dropdown at the top and choose <strong>New Project</strong> (e.g. "NCERT Studio").</li>
+                  <li>Open <strong>APIs &amp; Services → Library</strong>, search for <strong>YouTube Data API v3</strong>, and click <strong>Enable</strong>.</li>
+                  <li>Go to <strong>APIs &amp; Services → Credentials</strong>, click <strong>+ Create Credentials → API Key</strong>.</li>
+                  <li>Copy the <code class="text-lime-300">AIzaSy...</code> key, paste it above, click <strong>Save Key</strong>, then click <strong>Test</strong> to verify.</li>
+                </ol>
+              </details>
             </div>
 
             <div class="bg-[#12062a] border border-violet-500/30 rounded-xl p-4 space-y-3">
@@ -549,16 +594,29 @@
                 </select>
                 <input id="ai-api-key-input" type="password" placeholder="Paste API key..." class="sm:col-span-2 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[10px] font-bold text-violet-300 mb-1">Base URL</label>
-                  <input id="ai-base-url-input" type="text" placeholder="https://api.openai.com/v1" class="w-full bg-[#090218] border border-violet-500/30 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
+              <!-- Clean Full-Width Model Dropdown -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-[11px] font-bold text-violet-200">Select Model</label>
+                  <button id="fetch-ai-models-btn" class="px-2.5 py-1 rounded-lg bg-lime-400/20 border border-lime-400/40 text-lime-300 text-[10px] font-bold">Auto-Fetch Models</button>
                 </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-violet-300 mb-1">Model Name</label>
-                  <input id="ai-model-input" type="text" placeholder="gpt-4o-mini" class="w-full bg-[#090218] border border-violet-500/30 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
-                </div>
+                <select id="ai-model-select" class="w-full bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs font-mono text-lime-300"></select>
               </div>
+
+              <!-- Collapsible Advanced Section (Base URL & Custom Model Override) -->
+              <details class="bg-[#090218]/70 border border-violet-500/25 rounded-xl p-3 space-y-2">
+                <summary class="cursor-pointer text-[11px] font-bold text-violet-300">Advanced Options (Base URL &amp; Custom Model)</summary>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-violet-300 mb-1">Base URL</label>
+                    <input id="ai-base-url-input" type="text" placeholder="https://api.openai.com/v1" class="w-full bg-[#12062a] border border-violet-500/30 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-violet-300 mb-1">Custom Model Override</label>
+                    <input id="ai-model-input" type="text" placeholder="Optional custom model ID..." class="w-full bg-[#12062a] border border-violet-500/30 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
+                  </div>
+                </div>
+              </details>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span id="ai-test-result" class="text-[11px] text-violet-300"></span>
                 <div class="flex gap-2 ml-auto">
@@ -570,7 +628,21 @@
             </div>
 
             <div class="bg-[#12062a] border border-violet-500/30 rounded-xl p-4 space-y-2">
-              <span class="text-xs font-bold text-white">3. Quick YouTube URL Fetcher</span>
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="text-xs font-bold text-white">3. LibreTube / Piped Instance &amp; Quick URL Fetcher</span>
+                <span id="piped-instance-pill" class="text-[10px] font-mono text-lime-300">Auto-Discovering Instances</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="piped-instance-input" type="text" placeholder="Custom Piped API URL (e.g. https://pipedapi.kavin.rocks)" class="flex-1 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
+                <button id="refresh-piped-instances-btn" class="px-3 py-1.5 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-100 text-xs font-bold">Refresh Instances</button>
+              </div>
+              <div class="flex gap-2 items-center">
+                <input id="invidious-instance-input" type="text" placeholder="Custom OpenTubeX / Invidious URL (e.g. https://inv.nadeko.net)" class="flex-1 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-1.5 text-xs font-mono text-white" />
+                <label class="flex items-center gap-1.5 text-[11px] text-violet-200 cursor-pointer shrink-0">
+                  <input id="sponsorblock-toggle" type="checkbox" checked class="accent-lime-400" />
+                  <span>SponsorBlock</span>
+                </label>
+              </div>
               <div class="flex gap-2">
                 <input id="quick-url-input" type="text" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 bg-[#090218] border border-violet-500/35 rounded-xl px-3 py-2 text-xs text-white" />
                 <button id="fetch-url-btn" class="btn-lime px-4 py-2 rounded-xl text-xs">Fetch &amp; Load</button>
@@ -619,17 +691,20 @@
       </section>
     </main>
 
-    <!-- Collapsible Nova AI Sidekick -->
-    <aside id="ai-sidekick-panel" class="hidden w-full lg:w-80 xl:w-96 shrink-0 v-card rounded-2xl flex flex-col overflow-hidden sticky top-[72px] max-h-[calc(100vh-92px)]">
-      <div class="p-3.5 bg-gradient-to-r from-fuchsia-600/30 to-violet-600/30 border-b border-violet-500/30 flex items-center justify-between">
+    <!-- Animated Floating Pop-Out Nova AI Window -->
+    <aside id="ai-sidekick-panel" class="ai-closed v-card rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-3.5 bg-gradient-to-r from-fuchsia-600/35 to-violet-600/35 border-b border-violet-500/35 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-xl btn-lime flex items-center justify-center"><i data-lucide="bot" class="w-4 h-4 text-slate-950"></i></div>
           <div>
             <div class="text-xs font-extrabold text-white">Nova AI Sidekick</div>
-            <div id="ai-mode-label" class="text-[10px] text-lime-300 font-semibold">Context-Aware</div>
+            <div id="ai-mode-label" class="text-[10px] text-lime-300 font-semibold">Markdown + LaTeX Ready</div>
           </div>
         </div>
-        <button id="close-ai-panel-btn" class="p-1 rounded-lg text-violet-300 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="flex items-center gap-1">
+          <button id="expand-ai-panel-btn" class="p-1.5 rounded-lg bg-[#12062a] text-violet-200 hover:text-lime-300 text-[10px] font-bold" title="Expand / Compact">Expand</button>
+          <button id="close-ai-panel-btn" class="p-1 rounded-lg text-violet-300 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
       </div>
       <div class="p-2.5 border-b border-violet-500/25 flex flex-wrap gap-1.5" id="ai-quick-chips">
         <button data-prompt="Explain this subtopic with a vivid visual analogy" class="ai-chip px-2 py-1 rounded-lg bg-[#12062a] border border-violet-500/35 text-[10px] font-bold text-lime-300">Visual Analogy</button>
@@ -850,8 +925,8 @@
     };
 
     const AI_PROVIDER_DEFAULTS = {
-      local: { baseUrl: '', model: 'local-concept-engine' },
-      gemini: { baseUrl: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.5-flash' },
+      local: { baseUrl: '', model: 'local-concept-engine', models: ['local-concept-engine'] },
+      gemini: { baseUrl: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-flash-latest', models: ['gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-pro'] },
       openai: { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
       anthropic: { baseUrl: 'https://api.anthropic.com/v1', model: 'claude-3-5-sonnet-latest' },
       groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
@@ -963,6 +1038,14 @@
     function loadState() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) state = { ...state, ...JSON.parse(r) }; } catch (_) {} }
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
 
+
+    const __decTa = document.createElement('textarea');
+    function decodeHTML(str) {
+      if (!str) return '';
+      __decTa.innerHTML = String(str);
+      return __decTa.value;
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast'), m = document.getElementById('toast-msg');
       if (!t || !m) return;
@@ -1003,22 +1086,270 @@
     window.onYouTubeIframeAPIReady = () => { ytApiReady = true; initOrLoadPlayer(state.activeVideoId); };
     (function(){ const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t); })();
 
-    function initOrLoadPlayer(vid) {
+    const FALLBACK_PIPED_INSTANCES = [
+      'https://pipedapi.kavin.rocks',
+      'https://pipedapi.adminforge.de',
+      'https://api.piped.private.coffee',
+      'https://pipedapi.drgns.space',
+      'https://piped-api.garudalinux.org'
+    ];
+    let livePipedInstances = [...FALLBACK_PIPED_INSTANCES];
+    let activeHlsInstance = null;
+    let currentStreamData = null;
+
+    state.playerMode = state.playerMode || 'piped';
+    state.customPipedUrl = state.customPipedUrl || '';
+
+    async function discoverPipedInstances() {
+      try {
+        const ctrl = new AbortController();
+        setTimeout(() => ctrl.abort(), 3500);
+        const r = await fetch('https://piped-instances.kavin.rocks/', { signal: ctrl.signal });
+        if (r.ok) {
+          const list = await r.json();
+          const urls = list.filter(x => x.api_url && x.uptime_24h > 80).map(x => x.api_url.replace(/\/+$/, ''));
+          if (urls.length) livePipedInstances = [...new Set([...urls, ...FALLBACK_PIPED_INSTANCES])];
+        }
+      } catch (_) {}
+      const pill = document.getElementById('piped-instance-pill');
+      if (pill) pill.textContent = `${livePipedInstances.length} instances ready`;
+    }
+
+    function parseVTTtoCues(vttText) {
+      const lines = vttText.split(/\r?\n/);
+      const cues = [];
+      let curTime = null, buf = [];
+      for (const line of lines) {
+        const m = line.match(/^(\d{2}:)?(\d{2}:\d{2})\.\d+\s+-->/);
+        if (m) {
+          if (curTime && buf.length) cues.push({ time: curTime, text: buf.join(' ').replace(/<[^>]+>/g, '').trim() });
+          curTime = (m[1] ? m[1] : '') + m[2];
+          buf = [];
+        } else if (curTime && line.trim() && !/^\d+$/.test(line.trim())) {
+          buf.push(line.trim());
+        } else if (!line.trim() && curTime && buf.length) {
+          cues.push({ time: curTime, text: buf.join(' ').replace(/<[^>]+>/g, '').trim() });
+          curTime = null; buf = [];
+        }
+      }
+      return cues.filter(c => c.text).slice(0, 120);
+    }
+
+    function renderLibreTubeStream(vid, data, mount, selectedIdx) {
+      if (activeHlsInstance) { try { activeHlsInstance.destroy(); } catch (_) {} activeHlsInstance = null; }
+      const qSel = document.getElementById('player-quality-select');
+
+      // Build LibreTube quality options: HLS Auto + Muxed VideoStreams + Adaptive Video+Audio
+      const muxed = (data.videoStreams || []).filter(v => !v.videoOnly && v.url);
+      const adaptiveVid = (data.videoStreams || []).filter(v => v.videoOnly && v.url);
+      const bestAudio = (data.audioStreams || []).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0];
+
+      const options = [];
+      if (data.hls) options.push({ label: 'HLS Auto', type: 'hls', url: data.hls });
+      muxed.forEach(v => options.push({ label: `${v.quality || 'MP4'} (Muxed)`, type: 'muxed', url: v.url }));
+      if (bestAudio) {
+        adaptiveVid.slice(0, 4).forEach(v => options.push({ label: `${v.quality || 'HD'} (Dual-Track)`, type: 'dual', url: v.url, audioUrl: bestAudio.url }));
+      }
+
+      if (!options.length) return false;
+
+      if (qSel) {
+        qSel.classList.remove('hidden');
+        qSel.innerHTML = options.map((o, i) => `<option value="${i}">${o.label}</option>`).join('');
+        const idx = typeof selectedIdx === 'number' && options[selectedIdx] ? selectedIdx : 0;
+        qSel.value = String(idx);
+      }
+
+      const chosen = options[typeof selectedIdx === 'number' && options[selectedIdx] ? selectedIdx : 0];
+      const subs = (data.subtitles || []).filter(s => s.url && (s.code || '').startsWith('en'));
+      const trackHtml = subs[0] ? `<track kind="subtitles" src="${subs[0].url}" srclang="en" label="English" default>` : '';
+
+      if (chosen.type === 'hls') {
+        mount.innerHTML = `<video id="direct-video-el" controls playsinline crossorigin="anonymous" class="w-full h-full bg-black">${trackHtml}</video>`;
+        const vEl = document.getElementById('direct-video-el');
+        vEl.playbackRate = currentPlaybackSpeed;
+        if (window.Hls && window.Hls.isSupported()) {
+          activeHlsInstance = new window.Hls();
+          activeHlsInstance.loadSource(chosen.url);
+          activeHlsInstance.attachMedia(vEl);
+        } else {
+          vEl.src = chosen.url;
+        }
+      } else if (chosen.type === 'muxed') {
+        mount.innerHTML = `<video id="direct-video-el" controls playsinline crossorigin="anonymous" class="w-full h-full bg-black" src="${chosen.url}">${trackHtml}</video>`;
+        document.getElementById('direct-video-el').playbackRate = currentPlaybackSpeed;
+      } else {
+        // LibreTube Dual-Track Renderer: syncs adaptive videoOnly stream with best audioStream
+        mount.innerHTML = `<video id="direct-video-el" controls playsinline crossorigin="anonymous" class="w-full h-full bg-black" src="${chosen.url}">${trackHtml}</video><audio id="dual-audio-el" src="${chosen.audioUrl}" preload="auto"></audio>`;
+        const vEl = document.getElementById('direct-video-el');
+        const aEl = document.getElementById('dual-audio-el');
+        vEl.playbackRate = currentPlaybackSpeed;
+        vEl.addEventListener('play', () => { aEl.currentTime = vEl.currentTime; aEl.play().catch(()=>{}); });
+        vEl.addEventListener('pause', () => aEl.pause());
+        vEl.addEventListener('seeking', () => { aEl.currentTime = vEl.currentTime; });
+        vEl.addEventListener('ratechange', () => { aEl.playbackRate = vEl.playbackRate; });
+        vEl.addEventListener('volumechange', () => { aEl.volume = vEl.volume; aEl.muted = vEl.muted; });
+      }
+
+      // Auto-populate Chapters & English VTT Transcript into Read & Learn Dock!
+      if (!state.customTranscripts[vid]) {
+        if (subs[0]) {
+          fetch(subs[0].url).then(r => r.text()).then(vtt => {
+            const parsed = parseVTTtoCues(vtt);
+            if (parsed.length) { state.customTranscripts[vid] = parsed; renderDock(); }
+          }).catch(() => {});
+        } else if (data.chapters && data.chapters.length) {
+          state.customTranscripts[vid] = data.chapters.map(c => ({ time: formatSeconds(c.start || 0), text: decodeHTML(c.title) }));
+          renderDock();
+        }
+      }
+      return true;
+    }
+
+    const FALLBACK_INVIDIOUS_INSTANCES = [
+      'https://inv.nadeko.net',
+      'https://invidious.nerdvpn.de',
+      'https://yewtu.be'
+    ];
+    let liveInvidiousInstances = [...FALLBACK_INVIDIOUS_INSTANCES];
+    state.customInvidiousUrl = state.customInvidiousUrl || '';
+    state.sponsorBlockEnabled = state.sponsorBlockEnabled !== false;
+    state.playerMode = state.playerMode || 'auto';
+
+    async function discoverInvidiousInstances() {
+      try {
+        const ctrl = new AbortController();
+        setTimeout(() => ctrl.abort(), 3500);
+        const r = await fetch('https://api.invidious.io/instances.json?sort_by=health', { signal: ctrl.signal });
+        if (r.ok) {
+          const list = await r.json();
+          const urls = list.filter(x => x[1] && x[1].api && x[1].type === 'https').map(x => x[1].uri.replace(/\/+$/, '')).slice(0, 6);
+          if (urls.length) liveInvidiousInstances = [...new Set([...urls, ...FALLBACK_INVIDIOUS_INSTANCES])];
+        }
+      } catch (_) {}
+    }
+
+    async function attachSponsorBlock(vid, videoEl) {
+      if (!state.sponsorBlockEnabled || !videoEl) return;
+      try {
+        const r = await fetch(`https://sponsor.ajay.app/api/skipSegments?videoID=${encodeURIComponent(vid)}&categories=["sponsor","selfpromo","intro","outro"]`);
+        if (!r.ok) return;
+        const segs = await r.json();
+        if (!Array.isArray(segs) || !segs.length) return;
+        videoEl.addEventListener('timeupdate', () => {
+          const t = videoEl.currentTime;
+          for (const seg of segs) {
+            if (t >= seg.segment[0] && t < seg.segment[1] - 0.3) {
+              videoEl.currentTime = seg.segment[1];
+              showToast(`SponsorBlock skipped ${seg.category}`);
+              break;
+            }
+          }
+        });
+      } catch (_) {}
+    }
+
+    // OpenTubeX Invidious API Extractor (/api/v1/videos/:id)
+    async function tryOpenTubeXInvidious(vid, mount) {
+      const hosts = state.customInvidiousUrl ? [state.customInvidiousUrl.replace(/\/+$/, ''), ...liveInvidiousInstances] : liveInvidiousInstances;
+      for (const host of hosts) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 4500);
+          const r = await fetch(`${host}/api/v1/videos/${encodeURIComponent(vid)}`, { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (!r.ok) continue;
+          const d = await r.json();
+          if (d.error) continue;
+
+          // Normalize OpenTubeX formatStreams + adaptiveFormats into unified stream renderer
+          const normalized = {
+            hls: d.hlsUrl || null,
+            videoStreams: [
+              ...(d.formatStreams || []).map(f => ({ url: f.url, quality: f.qualityLabel || f.resolution || 'MP4', videoOnly: false })),
+              ...(d.adaptiveFormats || []).filter(f => (f.type || '').startsWith('video/')).map(f => ({ url: f.url, quality: f.qualityLabel || 'HD', videoOnly: true }))
+            ],
+            audioStreams: (d.adaptiveFormats || []).filter(f => (f.type || '').startsWith('audio/')).map(f => ({ url: f.url, bitrate: parseInt(f.bitrate, 10) || 0 })),
+            subtitles: (d.captions || []).map(c => ({ url: `${host}${c.url}`, code: c.languageCode || 'en' })),
+            chapters: []
+          };
+          currentStreamData = { vid, data: normalized };
+          if (renderLibreTubeStream(vid, normalized, mount, 0)) {
+            attachSponsorBlock(vid, document.getElementById('direct-video-el'));
+            return true;
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    // LibreTube Piped API Extractor (/streams/:id)
+    async function tryLibreTubePiped(vid, mount) {
+      const hosts = state.customPipedUrl ? [state.customPipedUrl.replace(/\/+$/, ''), ...livePipedInstances] : livePipedInstances;
+      for (const host of hosts) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 4500);
+          const r = await fetch(`${host}/streams/${encodeURIComponent(vid)}`, { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (!r.ok) continue;
+          const data = await r.json();
+          if (data.error) continue;
+          currentStreamData = { vid, data };
+          if (renderLibreTubeStream(vid, data, mount, 0)) {
+            attachSponsorBlock(vid, document.getElementById('direct-video-el'));
+            return true;
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    function renderIFrameFallback(vid, mount, reasonToast) {
+      if (activeHlsInstance) { try { activeHlsInstance.destroy(); } catch (_) {} activeHlsInstance = null; }
+      const qSel = document.getElementById('player-quality-select');
+      if (qSel) qSel.classList.add('hidden');
+      if (reasonToast) showToast(reasonToast);
+      mount.innerHTML = `<div class="w-full h-full relative bg-[#090218]"><iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1&playsinline=1" title="YouTube Player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=${encodeURIComponent(vid)}" target="_blank" rel="noopener noreferrer" class="btn-lime absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[10px] z-20">Watch on YouTube</a></div>`;
+    }
+
+    async function initOrLoadPlayer(vid) {
       const mount = document.getElementById('yt-player-mount');
       if (!mount || !vid) return;
-      if (ytApiReady && window.YT && window.YT.Player) {
-        if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') { ytPlayer.loadVideoById(vid); return; }
-        mount.innerHTML = '<div id="yt-player-inner" class="w-full h-full"></div>';
-        ytPlayer = new YT.Player('yt-player-inner', { videoId: vid, width: '100%', height: '100%', playerVars: { rel: 0, modestbranding: 1 } });
-      } else {
-        mount.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1" title="YouTube" frameborder="0" allowfullscreen></iframe>`;
+      const qSel = document.getElementById('player-quality-select');
+      if (qSel) qSel.classList.add('hidden');
+      const modeBtn = document.getElementById('switch-player-mode-btn');
+      const labels = { auto: 'Mode: Auto', opentubex: 'Mode: OpenTubeX', libretube: 'Mode: LibreTube', iframe: 'Mode: IFrame' };
+      if (modeBtn) modeBtn.textContent = labels[state.playerMode] || 'Mode: Auto';
+
+      if (state.playerMode === 'iframe') {
+        renderIFrameFallback(vid, mount);
+        return;
       }
+
+      mount.innerHTML = `<div class="w-full h-full relative bg-[#090218] flex items-center justify-center"><img src="https://i.ytimg.com/vi/${encodeURIComponent(vid)}/hqdefault.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35" /><div class="relative z-10 text-xs font-bold text-lime-300 bg-[#12062a]/90 px-4 py-2 rounded-xl border border-lime-400/40">Connecting OpenTubeX / LibreTube stream...</div></div>`;
+
+      if (state.playerMode === 'opentubex') {
+        if (await tryOpenTubeXInvidious(vid, mount)) return;
+        renderIFrameFallback(vid, mount, 'OpenTubeX Invidious unavailable — switched to IFrame');
+        return;
+      }
+      if (state.playerMode === 'libretube') {
+        if (await tryLibreTubePiped(vid, mount)) return;
+        renderIFrameFallback(vid, mount, 'LibreTube Piped unavailable — switched to IFrame');
+        return;
+      }
+
+      // Auto Cascade: OpenTubeX (Invidious) -> LibreTube (Piped) -> IFrame Fallback
+      if (await tryOpenTubeXInvidious(vid, mount)) return;
+      if (await tryLibreTubePiped(vid, mount)) return;
+      renderIFrameFallback(vid, mount, 'Proxies busy — switched to IFrame fallback');
     }
 
     function seekPlayerTo(timeStr) {
       const secs = parseTimestampToSeconds(timeStr);
       playSound('click');
-      if (ytPlayer && typeof ytPlayer.seekTo === 'function') { ytPlayer.seekTo(secs, true); }
+      const directEl = document.getElementById('direct-video-el'); if (directEl) { directEl.currentTime = secs; directEl.play().catch(()=>{}); } else if (ytPlayer && typeof ytPlayer.seekTo === 'function') { ytPlayer.seekTo(secs, true); }
       else { document.getElementById('yt-player-mount').innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(state.activeVideoId)}?start=${secs}&autoplay=1&rel=0" frameborder="0" allowfullscreen></iframe>`; }
       showToast(`Jumped to ${timeStr}`);
     }
@@ -1140,16 +1471,16 @@
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5 mb-0.5"><span class="px-1.5 py-0.2 rounded bg-fuchsia-500/25 text-fuchsia-200 text-[9px] font-bold">${v.angle||'Pick'}</span><span class="px-1.5 py-0.2 rounded bg-lime-400/20 text-lime-300 text-[9px] font-bold">${v.qualityScore||95}% IQ</span></div>
-            <div class="text-xs font-bold text-white line-clamp-2">${v.title}</div>
-            <div class="text-[10px] text-violet-300 truncate">${v.channel}</div>
+            <div class="text-xs font-bold text-white line-clamp-2">${decodeHTML(v.title)}</div>
+            <div class="text-[10px] text-violet-300 truncate">${decodeHTML(v.channel)}</div>
           </div>
         </button>`).join('');
 
       const av = findVideoById(state.activeVideoId);
       if (av) {
-        document.getElementById('active-video-title').textContent = av.title;
+        document.getElementById('active-video-title').textContent = decodeHTML(av.title);
         document.getElementById('active-video-meta').innerHTML = `<span class="text-lime-300 font-bold">${av.channel}</span> · <span>IQ ${av.qualityScore||95}/100</span>`;
-        document.getElementById('active-video-why').textContent = av.why || '';
+        document.getElementById('active-video-why').textContent = decodeHTML(av.why || '');
         document.getElementById('open-yt-external').href = `https://www.youtube.com/watch?v=${av.id}`;
         initOrLoadPlayer(av.id);
       }
@@ -1202,15 +1533,33 @@
       document.getElementById('wallet-activity-list').innerHTML = state.walletLog.length ? state.walletLog.map(l=>`<div class="flex justify-between p-2 rounded-xl bg-[#12062a] border border-violet-500/25 text-xs"><span>${l.label}</span><span class="font-bold ${l.amount>=0?'text-lime-300':'text-rose-300'}">${l.amount>=0?'+':''}${l.amount}</span></div>`).join('') : '<div class="text-xs text-violet-300 text-center py-3">Claim daily coins or complete chunks to earn!</div>';
     }
 
+    function populateModelSelect(prov, customList) {
+      const sel = document.getElementById('ai-model-select');
+      const defs = AI_PROVIDER_DEFAULTS[prov] || AI_PROVIDER_DEFAULTS.custom;
+      const list = customList && customList.length ? customList : (state.fetchedModelsByProvider?.[prov] || defs.models || [defs.model]);
+      const current = state.aiModel || defs.model;
+      const finalList = list.includes(current) ? list : [current, ...list];
+      sel.innerHTML = finalList.map(m => `<option value="${m}" ${m === current ? 'selected' : ''}>${m}</option>`).join('');
+      sel.value = current;
+    }
+
     function renderIntegrations() {
-      document.getElementById('yt-api-key-input').value = state.apiKey || '';
+      if (!state.aiKeysByProvider) state.aiKeysByProvider = {};
+      if (!state.fetchedModelsByProvider) state.fetchedModelsByProvider = {};
+      const ytEl = document.getElementById('yt-api-key-input');
+      if (document.activeElement !== ytEl) ytEl.value = state.apiKey || '';
       document.getElementById('yt-api-status-pill').textContent = state.apiKey ? 'BYOK Active' : 'Not Configured';
-      document.getElementById('ai-provider-select').value = state.aiProvider || 'local';
-      document.getElementById('ai-api-key-input').value = state.aiApiKey || '';
-      const defs = AI_PROVIDER_DEFAULTS[state.aiProvider || 'local'] || AI_PROVIDER_DEFAULTS.custom;
+
+      const prov = state.aiProvider || 'local';
+      document.getElementById('ai-provider-select').value = prov;
+      const aiKeyEl = document.getElementById('ai-api-key-input');
+      const savedKey = state.aiKeysByProvider[prov] || (prov === state.aiProvider ? state.aiApiKey : '') || '';
+      if (document.activeElement !== aiKeyEl) aiKeyEl.value = savedKey;
+
+      const defs = AI_PROVIDER_DEFAULTS[prov] || AI_PROVIDER_DEFAULTS.custom;
       document.getElementById('ai-base-url-input').value = state.aiBaseUrl || defs.baseUrl;
-      document.getElementById('ai-model-input').value = state.aiModel || defs.model;
-      document.getElementById('ai-api-status-pill').textContent = state.aiProvider === 'local' ? 'Local Smart Mode' : `${state.aiProvider.toUpperCase()} BYOK`;
+      populateModelSelect(prov);
+      document.getElementById('ai-api-status-pill').textContent = prov === 'local' ? 'Local Smart Mode' : `${prov.toUpperCase()} BYOK`;
       document.getElementById('integration-matrix').innerHTML = INTEGRATION_PILLARS.map(p=>`<div class="p-3 rounded-xl bg-[#12062a] border border-violet-500/30 space-y-1"><div class="flex justify-between"><span class="font-bold text-lime-300">${p.name} · <span class="text-white">${p.tech}</span></span><span class="text-[10px] font-bold text-lime-300">${p.status}</span></div><p class="text-[11px] text-violet-300">${p.desc}</p></div>`).join('');
     }
 
@@ -1226,10 +1575,38 @@
       document.getElementById('roadmap-grid').innerHTML = f.length ? f.map(r=>`<div class="bg-[#12062a] border border-violet-500/30 rounded-2xl p-4 space-y-2"><div class="flex justify-between"><span class="px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-200 text-[10px] font-bold">${r.subject}</span><span class="text-[10px] font-bold text-lime-300">${r.status}</span></div><h3 class="text-sm font-bold text-white">${r.title}</h3><p class="text-xs text-violet-300">${r.summary}</p>${!r.isSession?`<div class="flex gap-1.5"><button data-rm-toggle="${r.id}" class="rm-toggle-btn px-2 py-1 rounded bg-[#1b0c3a] text-[10px] font-bold text-lime-300">Cycle Status</button><button data-rm-del="${r.id}" class="rm-del-btn px-2 py-1 rounded bg-rose-500/20 text-[10px] font-bold text-rose-300">Remove</button></div>`:''}</div>`).join('') : '<div class="col-span-full text-center py-8 text-xs text-violet-300">No milestones yet. Create a session or add a milestone above!</div>';
     }
 
+    function renderMarkdownAndLatex(rawText) {
+      const safe = String(rawText || '');
+      let html = safe;
+      if (window.marked && typeof window.marked.parse === 'function') {
+        html = window.marked.parse(safe, { breaks: true });
+      }
+      return html;
+    }
+
     function renderAIChat() {
-      document.getElementById('ai-sidekick-panel').classList.toggle('hidden', !state.aiOpen);
+      const panel = document.getElementById('ai-sidekick-panel');
+      panel.classList.toggle('ai-closed', !state.aiOpen);
       const box = document.getElementById('ai-chat-messages');
-      box.innerHTML = state.aiMessages.map(m=>`<div class="p-2.5 rounded-xl text-xs ${m.role==='user'?'bg-lime-400/20 border border-lime-400/40 text-lime-100 ml-6':'bg-[#12062a] border border-violet-500/30 text-violet-100 mr-4'}"><div class="text-[10px] font-bold mb-0.5 ${m.role==='user'?'text-lime-300':'text-fuchsia-300'}">${m.role==='user'?'You':'Nova AI'}</div><div>${m.text}</div></div>`).join('');
+      box.innerHTML = state.aiMessages.map(m => `
+        <div class="p-2.5 rounded-xl text-xs ${m.role==='user'?'bg-lime-400/20 border border-lime-400/40 text-lime-100 ml-6':'bg-[#12062a] border border-violet-500/30 text-violet-100 mr-2'}">
+          <div class="text-[10px] font-bold mb-1 ${m.role==='user'?'text-lime-300':'text-fuchsia-300'}">${m.role==='user'?'You':'Nova AI'}</div>
+          <div class="nova-md leading-relaxed">${renderMarkdownAndLatex(m.text)}</div>
+        </div>
+      `).join('');
+      if (window.renderMathInElement) {
+        try {
+          window.renderMathInElement(box, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (_) {}
+      }
       box.scrollTop = box.scrollHeight;
     }
 
@@ -1250,19 +1627,158 @@
       const d = await res.json(); if (d.error) throw new Error(d.error.message || 'API error'); return d?.choices?.[0]?.message?.content || '';
     }
 
+    const VERIFIED_TOPIC_POOL = [
+      { keys:['electric','field','charge','gauss','coulomb','current','circuit','electrostatic'], subject:'Physics', id:'bHIhgxav9LY', title:'The Biggest Misconception About Electricity', channel:'Veritasium', duration:'14:48', qualityScore:99, angle:'Myth-Buster', why:'Visualizes electric and magnetic fields carrying energy around circuits via Poynting flux.', cues:[{time:'00:00',text:'Long wire thought experiment'},{time:'07:10',text:'Poynting E x B energy flow'}] },
+      { keys:['magnet','induction','faraday','lenz','emf','eddy','flux','electromagnetic'], subject:'Physics', id:'txmKr69jGBk', title:'Levitating Barbecue! Electromagnetic Induction', channel:'Veritasium', duration:'3:46', qualityScore:96, angle:'Live Experiment', why:'Demonstrates Lenz law and eddy current magnetic levitation over an AC coil.', cues:[{time:'00:15',text:'Levitating plate demo'},{time:'01:40',text:'Opposing induced currents'}] },
+      { keys:['relativity','magnet','lorentz','moving charge'], subject:'Physics', id:'1TKSfAkWWN0', title:'How Special Relativity Makes Magnets Work', channel:'Veritasium', duration:'4:19', qualityScore:98, angle:'Deep Intuition', why:'Connects magnetism to moving electric charges and length contraction.', cues:[{time:'00:30',text:'Moving charge beside current wire'}] },
+      { keys:['electromagnetic','maxwell','field','force'], subject:'Physics', id:'XoVW7CRR5JY', title:'The Electromagnetic field, how Electric and Magnetic forces arise', channel:'ScienceClic English', duration:'14:44', qualityScore:97, angle:'3D Animation', why:'Geometric 3D animations of electric and magnetic field curls.', cues:[{time:'00:30',text:'Static vs moving charge fields'}] },
+      { keys:['optics','light','refraction','refractive','snell','glass','lens'], subject:'Physics', id:'KTzGBJPuJwM', title:'But why would light "slow down"? | Refractive Index', channel:'3Blue1Brown', duration:'28:34', qualityScore:99, angle:'3D Wave Visual', why:'Shows how oscillating electrons create phase-shifted waves that slow light in glass.', cues:[{time:'01:20',text:'Why bouncing analogy fails'},{time:'08:40',text:'Phase-lagged electron radiation'}] },
+      { keys:['prism','dispersion','rainbow','spectrum','bend'], subject:'Physics', id:'GSIuXqgPsnY', title:'How prisms work', channel:'3Blue1Brown', duration:'1:00', qualityScore:96, angle:'60s Visual', why:'Tilted wavefront animation explaining dispersion across wavelengths.', cues:[{time:'00:05',text:'Wavefront tilting in glass'}] },
+      { keys:['wave','radiation','oscillat','em wave'], subject:'Physics', id:'aXRTczANuIs', title:'How wiggling charges give rise to light', channel:'3Blue1Brown', duration:'21:33', qualityScore:98, angle:'Wave Origin', why:'Visualizes accelerating charges radiating transverse electromagnetic waves.', cues:[{time:'02:00',text:'Field line kinks'}] },
+      { keys:['thermo','entropy','heat','carnot','second law','engine'], subject:'Physics', id:'DxL2HoqLbyA', title:'The Most Misunderstood Concept in Physics (Entropy)', channel:'Veritasium', duration:'27:15', qualityScore:99, angle:'Masterclass', why:'Explains Boltzmann microstates, Carnot efficiency, and why heat spreads.', cues:[{time:'02:15',text:'Carnot engine'},{time:'10:30',text:'Microstate counting'}] },
+      { keys:['entropy','probability','disorder','statistical'], subject:'Physics', id:'w2iTCm0xpDc', title:'A better description of entropy', channel:'Steve Mould', duration:'11:43', qualityScore:96, angle:'Physical Demo', why:'Uses physical dice and bead models to make statistical entropy concrete.', cues:[{time:'01:00',text:'Counting microstates'}] },
+
+      { keys:['atom','orbital','quantum','bohr','electron','s p d'], subject:'Chemistry', id:'W2Xb2GFK2yc', title:'A Better Way To Picture Atoms', channel:'minutephysics', duration:'5:35', qualityScore:98, angle:'3D Wave Cloud', why:'Shows 3D standing-wave probability clouds for 1s, 2p, and 3d orbitals.', cues:[{time:'00:40',text:'Beyond Bohr rings'},{time:'02:20',text:'Nodal planes'}] },
+      { keys:['atom','nucleus','scale','proton'], subject:'Chemistry', id:'_lNF3_30lUE', title:'How Small Is An Atom?', channel:'Kurzgesagt', duration:'4:58', qualityScore:97, angle:'Scale Visual', why:'Unforgettable scale comparisons of atomic radius vs nuclear size.', cues:[{time:'01:15',text:'Nucleus scale analogy'}] },
+      { keys:['orbital','quantum number','configuration','aufbau'], subject:'Chemistry', id:'cPDptc0wUYI', title:'Orbitals: Crash Course Chemistry #25', channel:'CrashCourse', duration:'10:52', qualityScore:92, angle:'Quantum Numbers', why:'Links n, l, m quantum numbers to orbital shapes.', cues:[{time:'03:10',text:'s, p, d, f subshells'}] },
+      { keys:['bond','ionic','covalent','electronegativity','chemical bonding'], subject:'Chemistry', id:'QXT4OVM4vXI', title:'Atomic Hook-Ups - Types of Chemical Bonds', channel:'CrashCourse', duration:'9:46', qualityScore:93, angle:'Bonding Story', why:'Explains electronegativity tug-of-war and bond potential energy.', cues:[{time:'02:15',text:'Lowering potential energy'}] },
+      { keys:['polar','dipole','hydrogen bond','intermolecular'], subject:'Chemistry', id:'PVL24HAesnc', title:'Polar & Non-Polar Molecules', channel:'CrashCourse', duration:'10:46', qualityScore:94, angle:'Dipole Visual', why:'Shows why symmetry cancels bond dipoles in CO2 but not H2O.', cues:[{time:'03:30',text:'Molecular symmetry & dipoles'}] },
+      { keys:['vsepr','shape','geometry','hybridization','tetrahedral','bent'], subject:'Chemistry', id:'Q9-JjyAEqnU', title:'VSEPR Theory and Molecular Geometry', channel:'Professor Dave Explains', duration:'6:31', qualityScore:93, angle:'3D Models', why:'Rotates every NCERT molecular geometry from linear to octahedral.', cues:[{time:'01:40',text:'Steric number to 3D shape'}] },
+      { keys:['kinetic','rate','collision','reaction','arrhenius'], subject:'Chemistry', id:'OttRV5ykP7A', title:'How to speed up chemical reactions', channel:'TED-Ed', duration:'4:56', qualityScore:95, angle:'Story Analogy', why:'Makes collision theory, temperature, and surface area intuitive.', cues:[{time:'01:10',text:'Collision orientation & energy'}] },
+      { keys:['catalyst','activation energy','enzyme','ea'], subject:'Chemistry', id:'m_9bpZep1QM', title:'What Are Catalysts?', channel:'FuseSchool', duration:'3:34', qualityScore:90, angle:'Energy Diagram', why:'Shows how catalysts lower the activation energy barrier.', cues:[{time:'01:05',text:'Alternate Ea pathway'}] },
+      { keys:['oscillating','experiment','redox','iodine'], subject:'Chemistry', id:'4rYX4ROqRlg', title:'This is one of the weirdest reactions', channel:'NileRed', duration:'1:00', qualityScore:96, angle:'Lab Demo', why:'Real-time oscillating chemical kinetics in the lab.', cues:[{time:'00:15',text:'Oscillating reaction'}] },
+
+      { keys:['mitosis','meiosis','cell cycle','division','chromosome'], subject:'Biology', id:'zrKdz93WlVk', title:'Mitosis vs. Meiosis: Side by Side Comparison', channel:'Amoeba Sisters', duration:'6:22', qualityScore:97, angle:'Comparison', why:'Side-by-side animated comparison of PMAT and crossing over.', cues:[{time:'00:55',text:'Interphase setup'},{time:'02:30',text:'Prophase I crossing over'}] },
+      { keys:['cancer','checkpoint','interphase','g1','g2'], subject:'Biology', id:'QVCjdNxJreE', title:'The Cell Cycle (and cancer)', channel:'Amoeba Sisters', duration:'9:20', qualityScore:96, angle:'Checkpoints', why:'Explains G1, S, G2, M, and checkpoint regulation.', cues:[{time:'05:10',text:'Cell cycle checkpoints'}] },
+      { keys:['photosynthesis','chloroplast','light reaction','stomata','cam'], subject:'Biology', id:'CMiPYHNNg28', title:'Photosynthesis (UPDATED)', channel:'Amoeba Sisters', duration:'7:59', qualityScore:98, angle:'Full Story', why:'Maps thylakoid light reactions, Calvin cycle, and CAM plants.', cues:[{time:'03:39',text:'Thylakoids photolysis'},{time:'04:32',text:'Stroma Calvin cycle'}] },
+      { keys:['calvin','rubisco','carbon fixation','dark reaction'], subject:'Biology', id:'0UzMaoaXKaM', title:"Nature's smallest factory: The Calvin cycle", channel:'TED-Ed', duration:'5:38', qualityScore:96, angle:'TED-Ed Animation', why:'Visualizes RuBisCO and carbon fixation step-by-step.', cues:[{time:'01:20',text:'RuBisCO fixation'}] },
+      { keys:['dna','replication','helicase','okazaki','polymerase','inheritance'], subject:'Biology', id:'Qqe4thU-os8', title:'DNA Replication (Updated)', channel:'Amoeba Sisters', duration:'8:12', qualityScore:98, angle:'Enzyme Roles', why:'Shows Helicase, Primase, DNA Polymerase, and Ligase in action.', cues:[{time:'02:10',text:'Unzipping helix'},{time:'04:30',text:'Leading vs lagging strand'}] },
+      { keys:['transcription','translation','protein','mrna','trna','ribosome','central dogma'], subject:'Biology', id:'gG7uCskUOrA', title:'From DNA to protein - 3D', channel:'yourgenome', duration:'2:42', qualityScore:99, angle:'3D Molecular', why:'Real-time 3D animation of RNA polymerase and ribosome translation.', cues:[{time:'00:25',text:'Transcription'},{time:'01:30',text:'Translation'}] },
+      { keys:['nervous','neuron','brain','synapse','action potential','neural'], subject:'Biology', id:'RNLceVI8jcc', title:'Nervous System', channel:'Amoeba Sisters', duration:'11:32', qualityScore:95, angle:'Anatomy Visual', why:'Breaks down CNS/PNS, myelin, and action potential propagation.', cues:[{time:'03:15',text:'Neuron anatomy'},{time:'06:40',text:'Action potential'}] },
+      { keys:['atp','mitochondria','respiration','energy','metabolism'], subject:'Biology', id:'QImCld9YubE', title:'Why Are You Alive – Life, Energy & ATP', channel:'Kurzgesagt', duration:'10:16', qualityScore:99, angle:'Kurzgesagt 3D', why:'Shows ATP synthase spinning like a nanoscale turbine.', cues:[{time:'04:10',text:'ATP synthase rotor'}] }
+    ];
+
+    function pickBestVideosForSubtopic(chapterName, subtopicTitle, subject, offsetIdx) {
+      const q = (chapterName + ' ' + subtopicTitle).toLowerCase();
+      const subjPool = VERIFIED_TOPIC_POOL.filter(v => v.subject === subject);
+      const pool = subjPool.length ? subjPool : VERIFIED_TOPIC_POOL;
+      const scored = pool.map(v => {
+        let hits = 0;
+        v.keys.forEach(k => { if (q.includes(k)) hits += 3; });
+        const titleWords = q.split(/\W+/).filter(w => w.length > 3);
+        titleWords.forEach(w => { if (v.title.toLowerCase().includes(w) || v.why.toLowerCase().includes(w)) hits += 1; });
+        return { ...v, _score: hits };
+      }).sort((a, b) => b._score - a._score);
+
+      // Rotate slightly by offsetIdx when scores tie so consecutive subtopics get distinct videos!
+      if (scored[0]._score === 0) {
+        const rotated = [...pool.slice(offsetIdx % pool.length), ...pool.slice(0, offsetIdx % pool.length)];
+        return rotated.slice(0, 3);
+      }
+      const top = scored.slice(0, 3);
+      return offsetIdx % 2 === 1 && top.length > 1 ? [top[1], top[0], ...top.slice(2)] : top;
+    }
+
+    const NCERT_SYLLABUS_KNOWLEDGE = {
+      'ray optics': ['Reflection of Light by Spherical Mirrors & Mirror Formula', 'Refraction of Light & Snell\'s Law', 'Total Internal Reflection (TIR) & Optical Fibres', 'Refraction at Spherical Surfaces & Lens Maker\'s Formula', 'Thin Lens Formula, Magnification & Power Combination', 'Refraction Through a Prism & Dispersion', 'Optical Instruments: Simple/Compound Microscope & Telescope'],
+      'wave optics': ['Huygens Principle & Wavefronts', 'Coherent Sources & Young\'s Double Slit Experiment (YDSE)', 'Diffraction at a Single Slit & Resolving Power', 'Polarisation by Scattering & Brewster\'s Law'],
+      'electrostatics': ['Electric Charge, Quantisation & Conservation', 'Coulomb\'s Law & Superposition Principle', 'Electric Field Lines & Electric Dipole (Axial/Equatorial)', 'Electric Flux & Gauss\'s Law Applications', 'Electrostatic Potential, Equipotential Surfaces & Potential Energy', 'Conductors, Dielectrics & Parallel Plate Capacitors'],
+      'current electricity': ['Electric Current, Drift Velocity & Mobility', 'Ohm\'s Law, Resistivity & Temperature Dependence', 'Kirchhoff\'s Junction & Loop Rules', 'Wheatstone Bridge, Meter Bridge & Potentiometer'],
+      'electromagnetic induction': ['Magnetic Flux & Faraday\'s Laws of Induction', 'Lenz\'s Law & Conservation of Energy', 'Motional EMF & Eddy Currents', 'Self-Inductance, Mutual Inductance & AC Generator'],
+      'thermodynamics': ['Thermal Equilibrium & Zeroth Law', 'First Law of Thermodynamics & PV Work', 'Isothermal, Adiabatic, Isobaric & Isochoric Processes', 'Second Law, Carnot Engine & Entropy'],
+      'structure of atom': ['Subatomic Particles, Bohr Model & Hydrogen Spectrum', 'de Broglie Wavelength & Heisenberg Uncertainty Principle', 'Quantum Numbers (n, l, m, s) & Shapes of s, p, d Orbitals', 'Aufbau Principle, Pauli Exclusion & Hund\'s Rule'],
+      'chemical bonding': ['Ionic vs Covalent Bonds & Lattice Enthalpy', 'Lewis Structures, Formal Charge & Resonance', 'VSEPR Theory & 3D Molecular Geometries', 'Valence Bond Theory & sp, sp2, sp3 Hybridization', 'Molecular Orbital Theory (MOT) & Bond Order', 'Hydrogen Bonding & Dipole Moment'],
+      'chemical kinetics': ['Rate of Reaction & Rate Law Expression', 'Order vs Molecularity & Integrated Rate Equations (0th, 1st)', 'Half-Life & Pseudo First-Order Reactions', 'Collision Theory, Activation Energy & Arrhenius Equation'],
+      'photosynthesis': ['Chloroplast Structure & Photosynthetic Pigments', 'Light Reaction, Photosystems I & II & Z-Scheme', 'Chemiosmotic Hypothesis (ATP Synthesis)', 'Calvin Cycle (C3 Pathway) & RuBisCO', 'C4 (Hatch-Slack) Pathway, CAM Plants & Photorespiration'],
+      'cell cycle': ['Interphase (G1, S, G2) & G0 Quiescent Stage', 'Mitosis: Prophase, Metaphase, Anaphase, Telophase & Cytokinesis', 'Meiosis I (Crossing Over in Pachytene) & Meiosis II'],
+      'molecular basis of inheritance': ['DNA Double Helix Structure & Packaging (Nucleosome)', 'Semiconservative DNA Replication & Enzymes', 'Transcription Unit, Promoters & RNA Processing', 'Genetic Code, tRNA & Translation at the Ribosome', 'Lac Operon & Human Genome Project'],
+      'human reproduction': ['Male & Female Reproductive Anatomy', 'Spermatogenesis & Oogenesis (Hormonal Control)', 'Menstrual Cycle Phases & Ovulation', 'Fertilization, Implantation, Placenta & Parturition']
+    };
+
     function buildExhaustiveSyllabus(name, subject, mode, hint) {
       const clean = name.trim();
-      const mk = (code, title, q) => ({
+      const key = clean.toLowerCase();
+      const mk = (code, title, idx) => ({
         code, title,
-        videos: [{ id: subject==='Physics'?'bHIhgxav9LY':(subject==='Chemistry'?'W2Xb2GFK2yc':'CMiPYHNNg28'), title: `${clean}: ${title}`, channel: 'Ready to Auto-Fetch', duration: 'Search', qualityScore: 95, angle: 'Concept', why: `Use Search & Fetch or Auto-Fetch for "${q}".`, cues: [{ time:'00:00', text: title }] }],
-        quiz: { question: `Core takeaway for ${title}?`, options: ['Underlying physical/molecular mechanism', 'Unrelated coincidence', 'None'], correct: 0, explanation: `Focus on the mechanism behind ${title} in ${clean}.` }
+        videos: pickBestVideosForSubtopic(clean, title, subject, idx),
+        quiz: {
+          question: `Which physical or molecular principle governs "${title}" in ${clean}?`,
+          options: [
+            `Core mechanism and conservation laws underlying ${title}`,
+            'Purely arbitrary textbook naming with no physical cause',
+            'Static equilibrium with zero interactions'
+          ],
+          correct: 0,
+          explanation: `${title} in ${clean} follows directly from the underlying physical/molecular mechanism.`
+        }
       });
-      const sts = mode === 'single'
-        ? [mk('1.1', `${clean} — Core Mechanism`, clean), mk('1.2', `${clean} — Graphs & Edge Cases`, clean), mk('1.3', `${clean} — Experiments`, clean)]
-        : [mk('1.1', `Origins & Foundations of ${clean}`, clean), mk('1.2', `Fundamental Laws & Definitions in ${clean}`, clean), mk('1.3', `Microscopic Mechanism of ${clean}`, clean), mk('2.1', `Derivations, Graphs & Special Cases`, clean), mk('2.2', `Exceptions & Subtle NCERT Details`, clean), mk('2.3', `Experimental Verification`, clean)];
+
+      let matchedList = null;
+      for (const [k, arr] of Object.entries(NCERT_SYLLABUS_KNOWLEDGE)) {
+        if (key.includes(k) || k.includes(key)) { matchedList = arr; break; }
+      }
+
+      let sts = [];
+      if (matchedList && mode !== 'single') {
+        sts = matchedList.map((t, i) => mk(`1.${i + 1}`, t, i));
+      } else if (mode === 'single') {
+        sts = [
+          mk('1.1', `${clean} — Core Physical / Molecular Mechanism`, 0),
+          mk('1.2', `${clean} — Governing Laws, Graphs & Edge Cases`, 1),
+          mk('1.3', `${clean} — Experimental Verification & Applications`, 2)
+        ];
+      } else {
+        sts = [
+          mk('1.1', `Core Phenomenon & Definitions of ${clean}`, 0),
+          mk('1.2', `Governing Laws & Formulas in ${clean}`, 1),
+          mk('1.3', `3D / Microscopic Mechanism of ${clean}`, 2),
+          mk('2.1', `Derivations, Graphs & Special Cases in ${clean}`, 3),
+          mk('2.2', `NCERT Exceptions & High-Yield Traps in ${clean}`, 4),
+          mk('2.3', `Experimental Verification & Applications of ${clean}`, 5)
+        ];
+      }
+
       let si = 0;
-      if (mode === 'resume' && hint) { const idx = sts.findIndex(x=>x.code.includes(hint)||x.title.toLowerCase().includes(hint.toLowerCase())); si = idx>=0?idx:2; }
+      if (mode === 'resume' && hint) {
+        const idx = sts.findIndex(x => x.code.includes(hint) || x.title.toLowerCase().includes(hint.toLowerCase()));
+        si = idx >= 0 ? idx : Math.min(2, sts.length - 1);
+      }
       return { id: 'sess-' + Date.now(), subject, title: clean, mode, startIndex: si, subtopics: sts, isCustomSession: true };
+    }
+
+    async function generateRealSyllabusWithAI(name, subject, mode, hint) {
+      if (state.aiProvider !== 'local' && state.aiApiKey) {
+        try {
+          const prompt = `Create an exhaustive NCERT/NEET ${subject} syllabus breakdown for ${mode === 'single' ? 'the topic' : 'the chapter'} "${name}". Miss NOTHING—include every single concept, law, formula, and subtle NCERT detail. Return ONLY a raw JSON array: [{"code":"1.1","title":"exact subtopic name","searchQuery":"youtube animation search","quizQuestion":"conceptual question","options":["A","B","C"],"correct":0,"explanation":"why"}]`;
+          const raw = await callConfiguredAI('You are an expert NCERT/NEET curriculum architect. Output ONLY valid JSON array.', prompt);
+          const m = (raw || '').match(/\[[\s\S]*\]/);
+          if (m) {
+            const arr = JSON.parse(m[0]);
+            if (Array.isArray(arr) && arr.length >= 2) {
+              const sts = arr.map((it, i) => ({
+                code: it.code || `1.${i + 1}`,
+                title: it.title || `Subtopic ${i + 1}`,
+                videos: pickBestVideosForSubtopic(name, it.title || name, subject, i),
+                quiz: {
+                  question: it.quizQuestion || `Key concept in ${it.title}?`,
+                  options: Array.isArray(it.options) && it.options.length >= 2 ? it.options : ['Core mechanism', 'Unrelated', 'None'],
+                  correct: typeof it.correct === 'number' ? it.correct : 0,
+                  explanation: it.explanation || 'Grounded in NCERT/NEET syllabus.'
+                }
+              }));
+              let si = 0;
+              if (mode === 'resume' && hint) {
+                const idx = sts.findIndex(x => x.code.includes(hint) || x.title.toLowerCase().includes(hint.toLowerCase()));
+                si = idx >= 0 ? idx : Math.min(2, sts.length - 1);
+              }
+              return { id: 'sess-' + Date.now(), subject, title: name.trim(), mode, startIndex: si, subtopics: sts, isCustomSession: true };
+            }
+          }
+        } catch (err) {
+          showToast(`AI syllabus fallback (${err.message})`);
+        }
+      }
+      return buildExhaustiveSyllabus(name, subject, mode, hint);
     }
 
     async function smartSearchVideos(q) {
@@ -1270,7 +1786,7 @@
         try {
           const r = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&relevanceLanguage=en&q=${encodeURIComponent(q + ' science animation')}&key=${encodeURIComponent(state.apiKey)}`);
           const d = await r.json();
-          if (d.items?.length) return d.items.map(it=>({ id:it.id.videoId, title:it.snippet.title, channel:it.snippet.channelTitle, qualityScore:scoreInfotainmentVideo(it.snippet.title,it.snippet.channelTitle), angle:'YouTube API', why:it.snippet.description, cues:[{time:'00:00',text:it.snippet.title}] }));
+          if (d.items?.length) return d.items.map(it=>({ id:it.id.videoId, title:decodeHTML(it.snippet.title), channel:decodeHTML(it.snippet.channelTitle), qualityScore:scoreInfotainmentVideo(it.snippet.title,it.snippet.channelTitle), angle:'YouTube API', why:decodeHTML(it.snippet.description), cues:[{time:'00:00',text:it.snippet.title}] }));
         } catch (_) {}
       }
       for (const host of ['https://pipedapi.kavin.rocks', 'https://pipedapi.adminforge.de']) {
@@ -1278,7 +1794,7 @@
           const r = await fetch(`${host}/search?q=${encodeURIComponent(q + ' science animation')}&filter=videos`);
           if (!r.ok) continue;
           const d = await r.json();
-          if (d.items?.length) return d.items.slice(0, 6).map(it=>({ id:extractYouTubeId(it.url), title:it.title, channel:it.uploaderName||'Creator', qualityScore:scoreInfotainmentVideo(it.title,it.uploaderName), angle:'Piped HTTPS', why:it.shortDescription||'Piped search', cues:[{time:'00:00',text:it.title}] })).filter(v=>v.id);
+          if (d.items?.length) return d.items.slice(0, 6).map(it=>({ id:extractYouTubeId(it.url), title:decodeHTML(it.title), channel:decodeHTML(it.uploaderName)||'Creator', qualityScore:scoreInfotainmentVideo(it.title,it.uploaderName), angle:'Piped HTTPS', why:it.shortDescription||'Piped search', cues:[{time:'00:00',text:it.title}] })).filter(v=>v.id);
         } catch (_) {}
       }
       return [];
@@ -1286,6 +1802,19 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       loadState();
+      discoverPipedInstances(); discoverInvidiousInstances();
+      document.getElementById('invidious-instance-input').value = state.customInvidiousUrl || '';
+      document.getElementById('sponsorblock-toggle').checked = state.sponsorBlockEnabled !== false;
+      document.getElementById('invidious-instance-input').addEventListener('input', e => { state.customInvidiousUrl = e.target.value.trim(); saveState(); });
+      document.getElementById('sponsorblock-toggle').addEventListener('change', e => { state.sponsorBlockEnabled = e.target.checked; saveState(); });
+      document.getElementById('piped-instance-input').value = state.customPipedUrl || '';
+      document.getElementById('piped-instance-input').addEventListener('input', e => { state.customPipedUrl = e.target.value.trim(); saveState(); });
+      document.getElementById('refresh-piped-instances-btn').addEventListener('click', () => { discoverPipedInstances(); discoverInvidiousInstances(); showToast('Refreshed Piped & Invidious instances'); });
+      document.getElementById('player-quality-select').addEventListener('change', e => {
+        if (currentStreamData && currentStreamData.vid === state.activeVideoId) {
+          renderLibreTubeStream(currentStreamData.vid, currentStreamData.data, document.getElementById('yt-player-mount'), parseInt(e.target.value, 10));
+        }
+      });
       renderAll();
       if (!state.onboardingCompleted) {
         document.getElementById('onboarding-screen').classList.remove('hidden');
@@ -1327,7 +1856,7 @@
       document.querySelectorAll('.speed-btn').forEach(b => b.addEventListener('click', () => {
         currentPlaybackSpeed = parseFloat(b.dataset.speed);
         document.querySelectorAll('.speed-btn').forEach(x => x.className = `speed-btn px-2 py-1 rounded-lg text-[11px] font-bold ${x===b?'bg-lime-400 text-slate-950':'bg-[#1b0c3a] text-violet-200'}`);
-        if (ytPlayer && typeof ytPlayer.setPlaybackRate==='function') ytPlayer.setPlaybackRate(currentPlaybackSpeed);
+        const dv=document.getElementById('direct-video-el'); if(dv) dv.playbackRate=currentPlaybackSpeed; if (ytPlayer && typeof ytPlayer.setPlaybackRate==='function') ytPlayer.setPlaybackRate(currentPlaybackSpeed);
       }));
 
       // Dock, Transcript, Notes, Quiz, Exports
@@ -1426,12 +1955,16 @@
       document.getElementById('sess-tab-manage').addEventListener('click', () => switchSessTab('manage'));
       document.getElementById('sess-tab-bin').addEventListener('click', () => switchSessTab('bin'));
       document.getElementById('new-sess-mode-select').addEventListener('change', e => document.getElementById('new-sess-start-wrap').classList.toggle('hidden', e.target.value!=='resume'));
-      document.getElementById('generate-syllabus-btn').addEventListener('click', () => {
+      document.getElementById('generate-syllabus-btn').addEventListener('click', async () => {
         const chName = document.getElementById('new-sess-chapter-input').value.trim(); if (!chName) return;
-        pendingGeneratedChapter = buildExhaustiveSyllabus(chName, document.getElementById('new-sess-subject-select').value, document.getElementById('new-sess-mode-select').value, document.getElementById('new-sess-start-input').value);
+        const btn = document.getElementById('generate-syllabus-btn');
+        btn.disabled = true; btn.innerHTML = '<span>Mapping Complete NCERT/NEET Syllabus...</span>';
+        pendingGeneratedChapter = await generateRealSyllabusWithAI(chName, document.getElementById('new-sess-subject-select').value, document.getElementById('new-sess-mode-select').value, document.getElementById('new-sess-start-input').value);
+        btn.disabled = false; btn.innerHTML = '<i data-lucide="wand-sparkles" class="w-4 h-4"></i><span>Generate Complete Topics &amp; Micro-Subtopics</span>';
         document.getElementById('generated-syllabus-preview').classList.remove('hidden');
         document.getElementById('gen-preview-title').textContent = `${pendingGeneratedChapter.title} (${pendingGeneratedChapter.subtopics.length} subtopics)`;
         document.getElementById('gen-subtopics-list').innerHTML = pendingGeneratedChapter.subtopics.map(st=>`<div class="p-2 rounded-lg bg-[#090218] text-xs text-violet-100"><span class="text-lime-300 font-mono font-bold mr-2">${st.code}</span>${st.title}</div>`).join('');
+        replaceAllIconsWithThiings();
       });
       document.getElementById('autofetch-session-vids-btn').addEventListener('click', async () => {
         if (!pendingGeneratedChapter) return;
@@ -1440,7 +1973,7 @@
       });
       document.getElementById('launch-generated-session-btn').addEventListener('click', () => {
         if (!pendingGeneratedChapter) return;
-        state.customChapters.unshift(pendingGeneratedChapter);
+        state.customChapters.unshift(pendingGeneratedChapter); (async () => { for (const st of pendingGeneratedChapter.subtopics.slice(0,2)) { const p = await smartSearchVideos(pendingGeneratedChapter.title + " " + st.title); if (p.length) { st.videos = p; saveState(); renderWorkspace(); } } })();
         state.activeSubject = pendingGeneratedChapter.subject; state.activeChapterId = pendingGeneratedChapter.id; state.activeSubtopicIndex = pendingGeneratedChapter.startIndex || 0;
         saveState(); sm.classList.add('hidden'); sm.classList.remove('flex'); renderAll();
       });
@@ -1461,22 +1994,74 @@
         const res = await smartSearchVideos(q);
         res.forEach(v => state.customVideos[v.id] = v);
         document.getElementById('search-status-bar').textContent = `Found ${res.length} infotainment picks.`;
-        document.getElementById('search-results-grid').innerHTML = res.map(v=>`<div class="v-card v-card-3d rounded-2xl overflow-hidden flex flex-col justify-between"><div><div class="relative aspect-video bg-[#090218]"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover" /><span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-lime-400 text-slate-950">IQ ${v.qualityScore}</span></div><div class="p-3"><div class="text-xs font-bold text-white line-clamp-2">${v.title}</div><div class="text-[11px] text-lime-300 mt-0.5">${v.channel}</div></div></div><div class="p-3 pt-0 grid grid-cols-2 gap-2"><button data-load-vid="${v.id}" class="load-search-vid-btn btn-lime py-1.5 rounded-xl text-xs">Play</button><button data-pin-vid="${v.id}" class="pin-search-vid-btn py-1.5 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-100 text-xs font-bold">Pin</button></div></div>`).join('');
+        document.getElementById('search-results-grid').innerHTML = res.map(v=>`<div class="v-card v-card-3d rounded-2xl overflow-hidden flex flex-col justify-between"><div><div class="relative aspect-video bg-[#090218]"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover" /><span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-lime-400 text-slate-950">IQ ${v.qualityScore}</span></div><div class="p-3"><div class="text-xs font-bold text-white line-clamp-2">${decodeHTML(v.title)}</div><div class="text-[11px] text-lime-300 mt-0.5">${decodeHTML(v.channel)}</div></div></div><div class="p-3 pt-0 grid grid-cols-2 gap-2"><button data-load-vid="${v.id}" class="load-search-vid-btn btn-lime py-1.5 rounded-xl text-xs">Play</button><button data-pin-vid="${v.id}" class="pin-search-vid-btn py-1.5 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-100 text-xs font-bold">Pin</button></div></div>`).join('');
       });
       document.getElementById('search-results-grid').addEventListener('click', e => {
         const lb = e.target.closest('.load-search-vid-btn'); if (lb) { state.activeVideoId=lb.dataset.loadVid; state.activeView='learn'; renderAll(); return; }
         const pb = e.target.closest('.pin-search-vid-btn'); if (pb) { const ch=getActiveChapter(), st=getActiveSubtopic(), v=findVideoById(pb.dataset.pinVid); if(ch&&st&&v){ const k=`${ch.id}:${st.code}`; if(!state.subtopicExtraVideos[k]) state.subtopicExtraVideos[k]=[]; state.subtopicExtraVideos[k].push(v); state.activeVideoId=v.id; state.activeView='learn'; saveState(); renderAll(); } }
       });
 
-      // BYOK & Integrations
-      document.getElementById('ai-provider-select').addEventListener('change', e => { const d = AI_PROVIDER_DEFAULTS[e.target.value]||AI_PROVIDER_DEFAULTS.custom; document.getElementById('ai-base-url-input').value=d.baseUrl; document.getElementById('ai-model-input').value=d.model; });
+      // BYOK & Integrations (auto-persists keys across tab switches!)
+      const syncAIFieldsToState = () => {
+        if (!state.aiKeysByProvider) state.aiKeysByProvider = {};
+        const prov = document.getElementById('ai-provider-select').value;
+        const key = document.getElementById('ai-api-key-input').value.trim();
+        const override = document.getElementById('ai-model-input').value.trim();
+        const selVal = document.getElementById('ai-model-select').value;
+        state.aiProvider = prov;
+        state.aiApiKey = key;
+        if (key) state.aiKeysByProvider[prov] = key;
+        state.aiBaseUrl = document.getElementById('ai-base-url-input').value.trim();
+        state.aiModel = override || selVal || (AI_PROVIDER_DEFAULTS[prov]?.model || '');
+        saveState();
+      };
+
+      document.getElementById('yt-api-key-input').addEventListener('input', e => {
+        state.apiKey = e.target.value.trim();
+        saveState();
+        document.getElementById('yt-api-status-pill').textContent = state.apiKey ? 'BYOK Active' : 'Not Configured';
+      });
+      document.getElementById('ai-api-key-input').addEventListener('input', syncAIFieldsToState);
+      document.getElementById('ai-base-url-input').addEventListener('input', syncAIFieldsToState);
+      document.getElementById('ai-model-input').addEventListener('input', syncAIFieldsToState);
+
+      document.getElementById('ai-provider-select').addEventListener('change', e => {
+        const prov = e.target.value;
+        const d = AI_PROVIDER_DEFAULTS[prov] || AI_PROVIDER_DEFAULTS.custom;
+        state.aiProvider = prov;
+        state.aiBaseUrl = d.baseUrl;
+        state.aiModel = d.model;
+        state.aiApiKey = (state.aiKeysByProvider && state.aiKeysByProvider[prov]) || '';
+        document.getElementById('ai-base-url-input').value = d.baseUrl;
+        document.getElementById('ai-api-key-input').value = state.aiApiKey;
+        document.getElementById('ai-model-input').value = '';
+        populateModelSelect(prov);
+        saveState();
+        document.getElementById('ai-api-status-pill').textContent = prov === 'local' ? 'Local Smart Mode' : `${prov.toUpperCase()} BYOK`;
+      });
+
       document.getElementById('save-api-key-btn').addEventListener('click', () => { state.apiKey=document.getElementById('yt-api-key-input').value.trim(); saveState(); renderIntegrations(); showToast('YouTube Key Saved'); });
       document.getElementById('clear-api-key-btn').addEventListener('click', () => { state.apiKey=''; saveState(); renderIntegrations(); });
-      document.getElementById('save-ai-key-btn').addEventListener('click', () => { state.aiProvider=document.getElementById('ai-provider-select').value; state.aiApiKey=document.getElementById('ai-api-key-input').value.trim(); state.aiBaseUrl=document.getElementById('ai-base-url-input').value.trim(); state.aiModel=document.getElementById('ai-model-input').value.trim(); saveState(); renderIntegrations(); showToast('AI Config Saved'); });
-      document.getElementById('clear-ai-key-btn').addEventListener('click', () => { state.aiProvider='local'; state.aiApiKey=''; saveState(); renderIntegrations(); });
+      document.getElementById('save-ai-key-btn').addEventListener('click', () => { syncAIFieldsToState(); renderIntegrations(); showToast(`Saved ${state.aiProvider.toUpperCase()} (${state.aiModel})`); });
+      document.getElementById('clear-ai-key-btn').addEventListener('click', () => { state.aiProvider='local'; state.aiApiKey=''; state.aiModel='local-concept-engine'; saveState(); renderIntegrations(); });
       document.getElementById('test-ai-conn-btn').addEventListener('click', async () => {
+        syncAIFieldsToState();
         const el = document.getElementById('ai-test-result');
-        try { const out = await callConfiguredAI('Reply OK','Ping'); el.textContent = out ? `Connected: ${out.slice(0,30)}` : 'Local mode active.'; } catch (err) { el.textContent = `Error: ${err.message}`; }
+        if (state.aiProvider === 'local') { el.textContent = 'Local mode active (select a cloud provider above to test an API key).'; el.className = 'text-[11px] text-amber-300 font-semibold'; return; }
+        if (!state.aiApiKey) { el.textContent = 'Please paste an API key first.'; el.className = 'text-[11px] text-rose-300 font-semibold'; return; }
+        el.textContent = `Testing ${state.aiProvider} (${state.aiModel})...`;
+        el.className = 'text-[11px] text-violet-300 font-semibold';
+        const t0 = performance.now();
+        try {
+          const out = await callConfiguredAI('Reply OK', 'Ping');
+          const ms = Math.round(performance.now() - t0);
+          el.textContent = `Connected to ${state.aiModel} in ${ms}ms!`;
+          el.className = 'text-[11px] text-lime-300 font-bold';
+          playSound('chime');
+        } catch (err) {
+          el.textContent = `Error: ${err.message}`;
+          el.className = 'text-[11px] text-rose-300 font-semibold';
+        }
       });
       document.getElementById('test-yt-key-btn').addEventListener('click', async () => {
         const k = document.getElementById('yt-api-key-input').value.trim(), el = document.getElementById('yt-test-result'); el.classList.remove('hidden');
@@ -1509,13 +2094,90 @@
 
       document.getElementById('toggle-ai-panel-btn').addEventListener('click', () => { state.aiOpen=!state.aiOpen; renderAIChat(); });
       document.getElementById('close-ai-panel-btn').addEventListener('click', () => { state.aiOpen=false; renderAIChat(); });
+      document.getElementById('expand-ai-panel-btn').addEventListener('click', () => { const p=document.getElementById('ai-sidekick-panel'); p.classList.toggle('ai-expanded'); document.getElementById('expand-ai-panel-btn').textContent = p.classList.contains('ai-expanded') ? 'Compact' : 'Expand'; });
+      document.getElementById('switch-player-mode-btn').addEventListener('click', () => { const modes=['auto','opentubex','libretube','iframe']; state.playerMode = modes[(modes.indexOf(state.playerMode)+1)%modes.length]; saveState(); initOrLoadPlayer(state.activeVideoId); showToast('Switched player mode: ' + state.playerMode); });
+      const buildSmartLocalReply = (q) => {
+        const ch = getActiveChapter(), st = getActiveSubtopic(), av = findVideoById(state.activeVideoId);
+        if (!ch || !st) {
+          return 'Start a session via New Session first—tell me the chapter name and I will map the subtopics and break down any concept with you.';
+        }
+        const ql = q.toLowerCase();
+        const cues = (av && av.cues ? av.cues : []).map(c => `[${c.time}] ${c.text}`).join(' · ');
+        if (ql.includes('trap') || ql.includes('neet') || ql.includes('mistake')) {
+          return `NEET Trap Watch for ${st.code} (${st.title}): Students often mix up surface formulas instead of checking the mechanism. ${st.quiz ? st.quiz.explanation : ''} Double-check edge cases, units, and sign conventions.`;
+        }
+        if (ql.includes('summar') || ql.includes('cue') || ql.includes('video')) {
+          return `Video Breakdown (${av ? av.title : st.title} by ${av ? av.channel : 'Curated'}): ${av ? av.why : ''} Key moments: ${cues || 'Watch the mechanism first, then test yourself in the Checkpoint tab.'}`;
+        }
+        if (ql.includes('analog') || ql.includes('visual') || ql.includes('explain')) {
+          return `Visual Intuition for ${st.title} (${ch.title}): ${av && av.why ? av.why : st.quiz?.explanation || ''} Think of what is physically moving or transferring energy at the microscopic scale before writing any equation.`;
+        }
+        return `On "${q}" in ${ch.title} (${st.code} · ${st.title}): ${av && av.why ? av.why + ' ' : ''}${st.quiz ? st.quiz.explanation : ''} (Tip: add a free Gemini or Groq key in Integrations for deep open-ended Q&A.)`;
+      };
+
       const sendAI = async (txt) => {
         const q=(txt||'').trim(); if(!q)return;
         state.aiMessages.push({role:'user',text:q}); state.aiOpen=true; renderAIChat();
-        let rep = ''; try { rep = await callConfiguredAI('You are Nova, a concise science tutor. Zero emojis.', q); } catch (e) { rep = e.message; }
-        state.aiMessages.push({role:'assistant',text: rep || 'Try configuring a BYOK key in Integrations or creating a session first!'});
+        const ch = getActiveChapter(), st = getActiveSubtopic(), av = findVideoById(state.activeVideoId);
+        const ctx = ch && st ? `Subject: ${ch.subject}, Chapter: ${ch.title}, Subtopic ${st.code}: ${st.title}, Video: ${av?.title||''}` : 'General NCERT/NEET';
+        let rep = '';
+        if (state.aiProvider !== 'local' && state.aiApiKey) {
+          try { rep = await callConfiguredAI('You are Nova, an ultra-clear visual NCERT/NEET science tutor. Zero emojis.', `Context: ${ctx}\nUser question: ${q}`); } catch (e) { rep = `API error (${e.message}). Local fallback: ` + buildSmartLocalReply(q); }
+        }
+        if (!rep) rep = buildSmartLocalReply(q);
+        state.aiMessages.push({role:'assistant',text: rep});
+        playSound('chime');
         renderAIChat();
       };
+
+      // Auto-Fetch Models for BYOK AI Providers (populates single clean dropdown)
+      document.getElementById('fetch-ai-models-btn').addEventListener('click', async () => {
+        const prov = document.getElementById('ai-provider-select').value;
+        const key = document.getElementById('ai-api-key-input').value.trim();
+        const defs = AI_PROVIDER_DEFAULTS[prov] || AI_PROVIDER_DEFAULTS.custom;
+        const base = (document.getElementById('ai-base-url-input').value.trim() || defs.baseUrl).replace(/\/+$/, '');
+        const btn = document.getElementById('fetch-ai-models-btn');
+        if (prov === 'local') { showToast('Local engine has no remote models'); return; }
+        if (!key) { showToast('Paste your API key first to fetch models'); return; }
+        btn.textContent = 'Fetching...';
+        try {
+          let models = [];
+          if (prov === 'gemini') {
+            const r = await fetch(`${base}/models?key=${encodeURIComponent(key)}`);
+            const d = await r.json();
+            if (d.error) throw new Error(d.error.message);
+            models = (d.models || [])
+              .filter(m => !m.supportedGenerationMethods || m.supportedGenerationMethods.includes('generateContent'))
+              .map(m => (m.name || '').replace('models/', ''))
+              .filter(n => n.includes('gemini') && !n.includes('-tts') && !n.includes('embedding'));
+          } else if (prov === 'anthropic') {
+            models = ['claude-3-7-sonnet-latest', 'claude-3-5-sonnet-latest', 'claude-3-5-haiku-latest'];
+          } else {
+            const r = await fetch(`${base}/models`, { headers: { 'Authorization': `Bearer ${key}` } });
+            const d = await r.json();
+            if (d.error) throw new Error(d.error.message || 'Model list error');
+            models = (d.data || []).map(m => m.id).filter(Boolean).slice(0, 60);
+          }
+          if (!models.length) throw new Error('No models returned');
+          if (!state.fetchedModelsByProvider) state.fetchedModelsByProvider = {};
+          state.fetchedModelsByProvider[prov] = models;
+          state.aiModel = models[0];
+          populateModelSelect(prov, models);
+          saveState();
+          playSound('chime');
+          showToast(`Loaded ${models.length} models!`);
+        } catch (err) {
+          showToast(`Model fetch failed: ${err.message}`);
+        } finally {
+          btn.textContent = 'Auto-Fetch Models';
+        }
+      });
+      document.getElementById('ai-model-select').addEventListener('change', (e) => {
+        state.aiModel = e.target.value;
+        document.getElementById('ai-model-input').value = '';
+        saveState();
+        showToast(`Selected model: ${state.aiModel}`);
+      });
       document.getElementById('ai-quick-chips').addEventListener('click', e => { const c=e.target.closest('.ai-chip'); if(c) sendAI(c.dataset.prompt); });
       document.getElementById('ai-send-btn').addEventListener('click', () => { const i=document.getElementById('ai-chat-input'); const v=i.value; i.value=''; sendAI(v); });
 
